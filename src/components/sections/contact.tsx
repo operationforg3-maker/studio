@@ -55,8 +55,8 @@ export function ContactSection() {
     <section id="contact" className="w-full py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline">
-            Get in Touch
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline">
+            Kontakt
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Have a question or want to schedule a consultation? Fill out the form below or email me directly.

@@ -21,24 +21,24 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="w-full py-16 sm:py-24 bg-[#2d4962] text-gray-100">
+    <section id="services" className="w-full py-16 sm:py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-white">
-            How I Can Help
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground">
+            Oferta
           </h2>
-          <p className="mt-4 text-lg leading-8 text-gray-300 max-w-2xl mx-auto">
+          <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
             I offer a range of services designed to meet your specific needs and support you on your path to wellness.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <Card key={service.title} className="bg-white/5 border-white/10 text-gray-100 shadow-lg">
+            <Card key={service.title} className="bg-card border-border text-card-foreground shadow-lg transition-transform hover:scale-105">
               <CardHeader className="flex flex-col items-center text-center gap-4">
                 {service.icon}
-                <CardTitle className="text-xl font-semibold text-white">{service.title}</CardTitle>
+                <CardTitle className="text-xl font-semibold text-foreground">{service.title}</CardTitle>
               </CardHeader>
-              <CardContent className="text-center text-gray-300">
+              <CardContent className="text-center text-muted-foreground">
                 <p>{service.description}</p>
               </CardContent>
             </Card>

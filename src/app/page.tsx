@@ -4,18 +4,27 @@ import { HeroSection } from '@/components/sections/hero';
 import { AboutSection } from '@/components/sections/about';
 import { ServicesSection } from '@/components/sections/services';
 import { ContactSection } from '@/components/sections/contact';
+import { SidebarProvider, Sidebar, SidebarInset } from '@/components/ui/sidebar';
+import { MobileNav } from '@/components/layout/mobile-nav';
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-dvh bg-background text-foreground">
-      <Header />
-      <main className="flex-grow">
-        <HeroSection />
-        <AboutSection />
-        <ServicesSection />
-        <ContactSection />
-      </main>
-      <Footer />
-    </div>
+    <SidebarProvider>
+      <div className="flex flex-col min-h-dvh bg-background text-foreground">
+        <Sidebar side="right">
+          <MobileNav />
+        </Sidebar>
+        <SidebarInset>
+          <Header />
+          <main className="flex-grow">
+            <HeroSection />
+            <AboutSection />
+            <ServicesSection />
+            <ContactSection />
+          </main>
+          <Footer />
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 }

@@ -5,7 +5,7 @@ export function AboutSection() {
   const portraitImage = PlaceHolderImages.find((img) => img.id === 'aleksandra-portrait');
 
   return (
-    <section id="about" className="w-full py-16 sm:py-24 bg-[#114037] text-gray-100">
+    <section id="about" className="w-full py-16 sm:py-24 bg-secondary text-secondary-foreground">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-5 gap-12 items-center">
           <div className="md:col-span-2 relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
@@ -20,13 +20,13 @@ export function AboutSection() {
             )}
           </div>
           <div className="md:col-span-3">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-headline text-white">
-              About Me
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground">
+              O Mnie
             </h2>
-            <p className="mt-6 text-lg leading-8 text-gray-300">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">
               With over a decade of experience in clinical psychology, I specialize in helping individuals navigate life's challenges. My approach is rooted in compassion, evidence-based practices, and a collaborative partnership with my clients. I believe that everyone has the capacity for change and growth, and my role is to provide the support and tools to facilitate that journey.
             </p>
-            <p className="mt-4 text-lg leading-8 text-gray-300">
+            <p className="mt-4 text-lg leading-8 text-muted-foreground">
               I hold a Master's degree in Clinical Psychology and am trained in various therapeutic modalities, including Cognitive Behavioral Therapy (CBT), mindfulness-based stress reduction, and psychodynamic therapy. This allows me to tailor my approach to your unique needs and goals.
             </p>
           </div>
