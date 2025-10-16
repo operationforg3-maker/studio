@@ -7,6 +7,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Analytics } from '@vercel/analytics/react';
 import { Header } from '@/components/layout/header';
 import { OffCanvasMenu } from '@/components/layout/off-canvas-menu';
+import { AnimatedShapes } from '@/components/layout/animated-shapes';
 
 export default function RootLayout({
   children,
@@ -56,13 +57,14 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased bg-background text-foreground">
+        <AnimatedShapes />
         <div
           className={`relative min-h-screen transition-all duration-500 ease-in-out transform-gpu ${isMenuOpen ? 'scale-90 -translate-x-full rounded-2xl overflow-hidden md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
           <Header onMenuOpen={handleMenuOpen} isMenuOpen={isMenuOpen} />
-          <main>{children}</main>
+          <main className="relative z-10">{children}</main>
            {isMenuOpen && (
             <div
-              className="absolute inset-0 bg-black/50 z-40"
+              className="absolute inset-0 bg-transparent z-40"
               onClick={handleMenuClose}
             />
           )}
