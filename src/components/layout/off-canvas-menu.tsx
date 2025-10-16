@@ -20,7 +20,7 @@ export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme, incr
   return (
     <div
       className={`fixed top-0 right-0 h-full bg-off-canvas-background text-off-canvas-foreground z-50 transition-transform duration-500 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'} w-full md:w-2/5 shadow-lg`}>
-      <div className="flex items-center justify-start p-4">
+      <div className="flex items-center justify-start p-4 px-8">
         <Button
           variant="ghost"
           size="icon"
