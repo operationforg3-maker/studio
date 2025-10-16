@@ -15,7 +15,7 @@ export function OffCanvasMenu({ isOpen, onClose }: OffCanvasMenuProps) {
 
   return (
     <div
-      className={`fixed top-0 right-0 h-full bg-off-canvas-background text-off-canvas-foreground z-50 transition-transform duration-300 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'} w-full md:w-2/5 shadow-lg`}>
+      className={`fixed top-0 right-0 h-full bg-off-canvas-background text-off-canvas-foreground z-50 transition-transform duration-500 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'} w-full md:w-2/5 shadow-lg`}>
       <div className="flex items-center justify-between border-b border-white/20 p-4">
         <span className="font-bold text-lg">Menu</span>
         <Button

@@ -1,12 +1,14 @@
 import Link from 'next/link';
-import { MountainIcon } from 'lucide-react';
+import { MountainIcon, Menu, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface HeaderProps {
   onMenuOpen: () => void;
+  toggleTheme: () => void;
+  currentTheme: string;
 }
 
-export function Header({ onMenuOpen }: HeaderProps) {
+export function Header({ onMenuOpen, toggleTheme, currentTheme }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
@@ -14,25 +16,16 @@ export function Header({ onMenuOpen }: HeaderProps) {
           <MountainIcon className="h-6 w-6 text-primary" />
           <span className="hidden sm:inline">Aleksandra Gierczyk</span>
         </Link>
-        <Button variant="ghost" size="icon" onClick={onMenuOpen}>
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-6 w-6"
-          >
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <span className="sr-only">Open navigation menu</span>
-        </Button>
+        <div className="flex items-center gap-2">
+           <Button variant="ghost" size="icon" onClick={toggleTheme}>
+            {currentTheme === 'light' ? <Sun className="h-6 w-6" /> : <Moon className="h-6 w-6" />}
+            <span className="sr-only">Toggle theme</span>
+          </Button>
+          <Button variant="ghost" size="icon" onClick={onMenuOpen}>
+            <Menu className="h-6 w-6" />
+            <span className="sr-only">Open navigation menu</span>
+          </Button>
+        </div>
       </div>
     </header>
   );

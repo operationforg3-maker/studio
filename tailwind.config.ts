@@ -10,7 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Poppins', 'sans-serif'],
+        body: ['Inter', 'sans-serif'],
         headline: ['Poppins', 'sans-serif'],
         code: ['monospace'],
       },
@@ -83,46 +83,15 @@ export default {
             height: '0',
           },
         },
-        'slide-in-from-right': {
-          '0%': {
-            transform: 'translateX(100%)',
-          },
-          '100%': {
-            transform: 'translateX(0)',
-          },
+        'spin-slow': {
+          '0%': { transform: 'rotate(0deg)' },
+          '100%': { transform: 'rotate(360deg)' },
         },
-        'slide-out-to-right': {
-          '0%': {
-            transform: 'translateX(0)',
-          },
-          '100%': {
-            transform: 'translateX(100%)',
-          },
-        },
-        'push-out-to-left': {
-          '0%': {
-            transform: 'translateX(0)',
-          },
-          '100%': {
-            transform: 'translateX(-40%)',
-          },
-        },
-        'push-in-from-left': {
-          '0%': {
-            transform: 'translateX(-40%)',
-          },
-          '100%': {
-            transform: 'translateX(0)',
-          },
-        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'slide-in-from-right': 'slide-in-from-right 0.3s ease-out',
-        'slide-out-to-right': 'slide-out-to-right 0.3s ease-out',
-        'push-out-to-left': 'push-out-to-left 0.3s ease-out forwards',
-        'push-in-from-left': 'push-in-from-left 0.3s ease-out forwards',
+        'spin-slow': 'spin-slow 20s linear infinite',
       },
     },
   },

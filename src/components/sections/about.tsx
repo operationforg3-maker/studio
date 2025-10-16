@@ -5,8 +5,10 @@ export function AboutSection() {
   const portraitImage = PlaceHolderImages.find((img) => img.id === 'aleksandra-portrait');
 
   return (
-    <section id="about" className="w-full py-16 sm:py-24 bg-secondary text-secondary-foreground">
-      <div className="container mx-auto px-4">
+    <section id="about" className="relative w-full py-16 sm:py-24 bg-secondary text-secondary-foreground overflow-hidden">
+       <div className="absolute top-0 left-0 w-32 h-32 bg-primary/10 rounded-full -translate-x-1/2 -translate-y-1/2 transition-transform duration-500 hover:scale-125"></div>
+      <div className="absolute bottom-0 right-0 w-48 h-48 bg-primary/10 rounded-full translate-x-1/2 translate-y-1/2 transition-transform duration-500 hover:scale-125"></div>
+      <div className="container mx-auto px-4 relative z-10">
         <div className="grid md:grid-cols-5 gap-12 items-center">
           <div className="md:col-span-2 relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
             {portraitImage && (

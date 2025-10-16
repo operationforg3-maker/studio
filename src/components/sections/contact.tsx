@@ -52,8 +52,10 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="w-full py-16 sm:py-24 bg-background">
-      <div className="container mx-auto px-4">
+    <section id="contact" className="relative w-full py-16 sm:py-24 bg-background overflow-hidden">
+      <div className="absolute top-1/2 left-0 w-64 h-64 bg-accent/50 rounded-full -translate-x-1/2 -translate-y-1/2 blur-2xl transition-transform duration-500 hover:scale-110"></div>
+       <div className="absolute bottom-0 right-0 w-40 h-40 border-8 border-dashed border-primary/20 rounded-full translate-x-1/4 translate-y-1/4 animate-spin-slow"></div>
+      <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-2xl mx-auto text-center">
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline">
             Kontakt
