@@ -21,9 +21,7 @@ const services = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="relative w-full py-16 sm:py-24 bg-background overflow-hidden">
-        <div className="absolute -top-24 -right-24 w-72 h-72 border-[20px] border-primary/10 rounded-full transition-transform duration-500 hover:rotate-45"></div>
-        <div className="absolute -bottom-16 -left-16 w-48 h-48 bg-accent/50 rounded-lg -rotate-45 transition-transform duration-500 hover:rotate-0 hover:scale-125"></div>
+    <section id="services" className="relative w-full py-16 sm:py-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center">
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground">

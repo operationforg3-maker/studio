@@ -58,16 +58,18 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
         <AnimatedShapes />
-        <div
-          className={`relative min-h-screen transition-all duration-500 ease-in-out transform-gpu ${isMenuOpen ? 'scale-90 -translate-x-full rounded-2xl overflow-hidden md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
-          <Header onMenuOpen={handleMenuOpen} isMenuOpen={isMenuOpen} />
-          <main className="relative z-10">{children}</main>
-           {isMenuOpen && (
-            <div
-              className="absolute inset-0 bg-transparent z-40"
-              onClick={handleMenuClose}
-            />
-          )}
+        <div className="relative min-h-screen">
+          <div
+            className={`relative min-h-screen transition-all duration-500 ease-in-out transform-gpu ${isMenuOpen ? 'scale-90 -translate-x-full rounded-2xl overflow-hidden md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
+            <Header onMenuOpen={handleMenuOpen} isMenuOpen={isMenuOpen} />
+            <div className="relative z-10">{children}</div>
+             {isMenuOpen && (
+              <div
+                className="absolute inset-0 bg-black/30 backdrop-blur-sm z-40"
+                onClick={handleMenuClose}
+              />
+            )}
+          </div>
         </div>
         <OffCanvasMenu isOpen={isMenuOpen} onClose={handleMenuClose} toggleTheme={toggleTheme} currentTheme={theme} />
        
