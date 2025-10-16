@@ -2,7 +2,7 @@ import { Phone, Mail, MapPin } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="bg-foreground text-background">
+    <footer className="bg-foreground text-muted-foreground">
       <div className="container mx-auto py-2 flex justify-between items-center text-xs">
         <div className="text-left">
           <p>&copy; {new Date().getFullYear()} <a href="https://goreckx.pl" target="_blank" rel="noopener noreferrer" className="hover:text-primary">welldone</a>. All rights reserved.</p>
