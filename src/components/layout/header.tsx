@@ -1,17 +1,20 @@
 import Link from 'next/link';
 import { MountainIcon } from 'lucide-react';
-import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 
-export function Header() {
+interface HeaderProps {
+  onMenuOpen: () => void;
+}
+
+export function Header({ onMenuOpen }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-30 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
         <Link href="#home" className="flex items-center gap-2 font-bold" aria-label="Home">
           <MountainIcon className="h-6 w-6 text-primary" />
           <span className="hidden sm:inline">Aleksandra Gierczyk</span>
         </Link>
-        <SidebarTrigger variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" onClick={onMenuOpen}>
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="24"
@@ -28,8 +31,8 @@ export function Header() {
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
-          <span className="sr-only">Toggle navigation menu</span>
-        </SidebarTrigger>
+          <span className="sr-only">Open navigation menu</span>
+        </Button>
       </div>
     </header>
   );
