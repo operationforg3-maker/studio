@@ -16,23 +16,30 @@ export default function RootLayout({
 }>) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState('light');
+  const [fontSize, setFontSize] = useState(16); // Default font size in pixels
 
   useEffect(() => {
-    // On mount, read the theme from localStorage
     const savedTheme = localStorage.getItem('theme') || 'light';
     setTheme(savedTheme);
+    const savedFontSize = localStorage.getItem('fontSize');
+    if (savedFontSize) {
+      setFontSize(Number(savedFontSize));
+    }
   }, []);
 
   useEffect(() => {
-    // Update the DOM when the theme changes
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
-    // Save the theme to localStorage
     localStorage.setItem('theme', theme);
   }, [theme]);
+  
+  useEffect(() => {
+    document.documentElement.style.fontSize = `${fontSize}px`;
+    localStorage.setItem('fontSize', String(fontSize));
+  }, [fontSize]);
 
   const handleMenuOpen = () => {
     setIsMenuOpen(true);
@@ -44,6 +51,14 @@ export default function RootLayout({
   
   const toggleTheme = () => {
     setTheme(prevTheme => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
+
+  const increaseFontSize = () => {
+    setFontSize(prevSize => Math.min(prevSize + 1, 24)); // Cap max font size
+  };
+
+  const decreaseFontSize = () => {
+    setFontSize(prevSize => Math.max(prevSize - 1, 12)); // Cap min font size
   };
 
   return (
@@ -71,7 +86,14 @@ export default function RootLayout({
             )}
           </div>
         </div>
-        <OffCanvasMenu isOpen={isMenuOpen} onClose={handleMenuClose} toggleTheme={toggleTheme} currentTheme={theme} />
+        <OffCanvasMenu 
+          isOpen={isMenuOpen} 
+          onClose={handleMenuClose} 
+          toggleTheme={toggleTheme} 
+          currentTheme={theme}
+          increaseFontSize={increaseFontSize}
+          decreaseFontSize={decreaseFontSize}
+        />
        
         <Toaster />
         <Analytics />
