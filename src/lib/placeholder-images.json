@@ -5,6 +5,12 @@
       "description": "Professional portrait of Aleksandra Gierczyk",
       "imageUrl": "https://picsum.photos/seed/ag-portrait/400/500",
       "imageHint": "professional portrait"
+    },
+    {
+      "id": "hero-banner",
+      "description": "Abstract background image for the hero section",
+      "imageUrl": "https://picsum.photos/seed/hero-banner/1600/900",
+      "imageHint": "calm abstract"
     }
   ]
 }
