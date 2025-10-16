@@ -1,15 +1,17 @@
 'use client';
 
 import Link from 'next/link';
-import { X } from 'lucide-react';
+import { X, Sun, Moon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface OffCanvasMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  toggleTheme: () => void;
+  currentTheme: string;
 }
 
-export function OffCanvasMenu({ isOpen, onClose }: OffCanvasMenuProps) {
+export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme }: OffCanvasMenuProps) {
   const navLinkClasses =
     'text-2xl font-semibold transition-colors py-3 block text-center hover:text-off-canvas-accent';
 
@@ -42,6 +44,12 @@ export function OffCanvasMenu({ isOpen, onClose }: OffCanvasMenuProps) {
           Kontakt
         </Link>
       </nav>
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
+        <Button variant="ghost" size="icon" onClick={toggleTheme} className="text-off-canvas-foreground hover:bg-white/10 hover:text-off-canvas-accent">
+          {currentTheme === 'light' ? <Sun className="h-6 w-6" /> : <Moon className="h-6 w-6" />}
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+      </div>
     </div>
   );
 }

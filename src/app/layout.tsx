@@ -55,10 +55,10 @@ export default function RootLayout({
       <body className="font-body antialiased bg-background text-foreground">
         <div
           className={`transition-all duration-500 ease-in-out ${isMenuOpen ? 'scale-90 -translate-x-full md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
-          <Header onMenuOpen={handleMenuOpen} toggleTheme={toggleTheme} currentTheme={theme} />
+          <Header onMenuOpen={handleMenuOpen} />
           <main>{children}</main>
         </div>
-        <OffCanvasMenu isOpen={isMenuOpen} onClose={handleMenuClose} />
+        <OffCanvasMenu isOpen={isMenuOpen} onClose={handleMenuClose} toggleTheme={toggleTheme} currentTheme={theme} />
         {isMenuOpen && (
           <div
             className="fixed inset-0 bg-black/50 z-40"
