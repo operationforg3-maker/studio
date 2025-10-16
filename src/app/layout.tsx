@@ -65,7 +65,7 @@ export default function RootLayout({
             <div className="relative z-10">{children}</div>
              {isMenuOpen && (
               <div
-                className="absolute inset-0 bg-black/30 backdrop-blur-sm z-40"
+                className="absolute inset-0 z-40"
                 onClick={handleMenuClose}
               />
             )}
