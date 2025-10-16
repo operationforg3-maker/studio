@@ -1,8 +1,11 @@
-import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onContactOpen: () => void;
+}
+
+export function HeroSection({ onContactOpen }: HeroSectionProps) {
   return (
     <section
       id="home"
@@ -20,10 +23,8 @@ export function HeroSection() {
             </p>
           </div>
           <div className="mt-10 flex items-center justify-center gap-x-6">
-            <Button asChild size="lg">
-              <Link href="#contact">
+            <Button size="lg" onClick={onContactOpen}>
                 Umów Konsultację <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
             </Button>
           </div>
         </div>
