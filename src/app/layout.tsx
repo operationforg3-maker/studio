@@ -17,16 +17,19 @@ export default function RootLayout({
   const [theme, setTheme] = useState('light');
 
   useEffect(() => {
+    // On mount, read the theme from localStorage
     const savedTheme = localStorage.getItem('theme') || 'light';
     setTheme(savedTheme);
   }, []);
 
   useEffect(() => {
+    // Update the DOM when the theme changes
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
+    // Save the theme to localStorage
     localStorage.setItem('theme', theme);
   }, [theme]);
 
@@ -54,17 +57,18 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
         <div
-          className={`transition-all duration-500 ease-in-out ${isMenuOpen ? 'scale-90 -translate-x-full md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
-          <Header onMenuOpen={handleMenuOpen} />
+          className={`relative min-h-screen transition-all duration-500 ease-in-out transform-gpu ${isMenuOpen ? 'scale-90 -translate-x-full rounded-2xl overflow-hidden md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
+          <Header onMenuOpen={handleMenuOpen} isMenuOpen={isMenuOpen} />
           <main>{children}</main>
+           {isMenuOpen && (
+            <div
+              className="absolute inset-0 bg-black/50 z-40"
+              onClick={handleMenuClose}
+            />
+          )}
         </div>
         <OffCanvasMenu isOpen={isMenuOpen} onClose={handleMenuClose} toggleTheme={toggleTheme} currentTheme={theme} />
-        {isMenuOpen && (
-          <div
-            className="fixed inset-0 bg-black/50 z-40"
-            onClick={handleMenuClose}
-          />
-        )}
+       
         <Toaster />
         <Analytics />
       </body>
