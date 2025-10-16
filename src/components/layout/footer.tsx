@@ -5,7 +5,7 @@ export function Footer() {
     <footer className="bg-foreground text-background">
       <div className="container mx-auto py-2 flex justify-between items-center text-xs">
         <div className="text-left">
-          <p>&copy; {new Date().getFullYear()} <a href="https://goreckx.pl" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">welldone</a>. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} <a href="https://goreckx.pl" target="_blank" rel="noopener noreferrer" className="hover:text-primary">welldone</a>. All rights reserved.</p>
         </div>
         <div className="flex gap-4">
           <a href="tel:+48000000000" className="hover:text-primary transition-colors">
