@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { X, Sun, Moon, Plus, Minus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 
 interface OffCanvasMenuProps {
   isOpen: boolean;
@@ -26,14 +25,14 @@ export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme, incr
           variant="ghost"
           size="icon"
           onClick={onClose}
-          className="hover:bg-white/10"
+          className="hover:bg-white/10 h-16 w-16"
         >
-          <X className="h-8 w-8" />
+          <X className="h-12 w-12" />
           <span className="sr-only">Close menu</span>
         </Button>
       </div>
-      <nav className="flex flex-col justify-center h-full pb-20 px-8">
-        <div className="flex-grow flex flex-col justify-center">
+      <nav className="flex flex-col justify-between h-[calc(100%-80px)] px-8 pb-8">
+        <div className="flex flex-col justify-start">
           <Link href="#home" className={navLinkClasses} onClick={onClose}>
             Wprowadzenie
           </Link>
@@ -48,7 +47,6 @@ export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme, incr
           </Link>
         </div>
         <div className="mt-8">
-            <Separator className="bg-white/20 my-4" />
             <div className="flex items-center gap-4">
                  <Button variant="ghost" size="icon" onClick={toggleTheme} className="text-off-canvas-foreground hover:bg-white/10 hover:text-off-canvas-accent">
                     {currentTheme === 'light' ? <Sun className="h-6 w-6" /> : <Moon className="h-6 w-6" />}
