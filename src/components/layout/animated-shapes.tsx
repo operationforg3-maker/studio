@@ -37,7 +37,7 @@ type Shape = {
 };
 
 const createRandomShape = (id: number, isMobile: boolean): Shape => {
-  const baseSize = isMobile ? 30 + Math.random() * 20 : 40 + Math.random() * 30; // vw/vh
+  const baseSize = isMobile ? 50 + Math.random() * 30 : 60 + Math.random() * 40; // vw/vh
   return {
     id,
     style: {},
@@ -49,7 +49,7 @@ const createRandomShape = (id: number, isMobile: boolean): Shape => {
       speedY: 0.05 + Math.random() * 0.1,
       phaseX: Math.random() * 2 * Math.PI,
       phaseY: Math.random() * 2 * Math.PI,
-      rotationSpeed: 1 + Math.random() * 4,
+      rotationSpeed: 0.5 + Math.random() * 2,
     },
   };
 };
@@ -62,7 +62,7 @@ export function AnimatedShapes() {
 
   const randomizeShapes = useCallback(() => {
     // Determine the number of shapes based on screen size
-    const shapeCount = isMobile ? 2 : 3;
+    const shapeCount = isMobile ? 3 : 4;
     const newShapes = Array.from({ length: shapeCount }, (_, i) => createRandomShape(i + 1, isMobile));
     setShapes(newShapes);
   }, [isMobile]);
@@ -100,19 +100,18 @@ export function AnimatedShapes() {
             const t = time * 0.0001;
             const { baseSize, speedX, speedY, phaseX, phaseY, clipPath, color, rotationSpeed } = shape.animationParams;
             
-            // Slower, more fluid size and position changes
-            const sizeVariation = Math.sin(t * 0.2 + phaseY) * (baseSize * 0.1);
+            const sizeVariation = Math.sin(t * 0.2 + phaseY) * (baseSize * 0.25);
             const size = baseSize + sizeVariation;
             
             const newStyle: React.CSSProperties = {
                 width: `${size}vmax`,
                 height: `${size}vmax`,
-                top: `${50 + Math.sin(t * speedY + phaseY) * 35}%`,
-                left: `${50 + Math.cos(t * speedX + phaseX) * 35}%`,
+                top: `${50 + Math.sin(t * speedY + phaseY) * 50}%`,
+                left: `${50 + Math.cos(t * speedX + phaseX) * 50}%`,
                 transform: `translate(-50%, -50%) rotate(${t * rotationSpeed}deg)`,
                 clipPath: clipPath,
                 backgroundColor: color,
-                borderRadius: '2rem', // Add rounded corners to the div itself
+                borderRadius: '3rem', 
             };
           
             return {
@@ -120,7 +119,7 @@ export function AnimatedShapes() {
                 style: {
                     ...newStyle,
                     position: 'absolute',
-                    transition: 'opacity 1.5s ease-in-out, clip-path 1s ease-in-out',
+                    transition: 'opacity 1.5s ease-in-out',
                     willChange: 'transform, top, left, width, height',
                     opacity: isMounted ? 1 : 0,
                 }
@@ -136,15 +135,14 @@ export function AnimatedShapes() {
         animationFrameId = requestAnimationFrame(animate);
     }
     
-    // Add a delay to ensure the page is ready before starting the animation (loader effect)
     const timeoutId = setTimeout(startAnimation, 100);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
       clearTimeout(timeoutId);
-      setIsMounted(false); // Reset mount state on cleanup
+      setIsMounted(false);
     };
-  }, []); // Run animation loop only once
+  }, []);
 
   return (
     <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background">
