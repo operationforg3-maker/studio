@@ -56,9 +56,9 @@ export default {
           '5': 'hsl(var(--chart-5))',
         },
         'off-canvas': {
-          background: '#2d4962',
-          foreground: '#ffffff',
-          accent: '#f5cb5c',
+          background: 'hsl(var(--sidebar-background))',
+          foreground: 'hsl(var(--sidebar-foreground))',
+          accent: 'hsl(var(--sidebar-accent-foreground))',
         }
       },
       borderRadius: {
