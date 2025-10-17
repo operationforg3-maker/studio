@@ -5,25 +5,7 @@ export function AboutSection() {
     <section id="about" className="relative w-full py-16 sm:py-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-8">
-            <div className="relative aspect-[4/5] rounded-lg overflow-hidden shadow-2xl">
-              <Image
-                src="/pics/a_gierczyk_kolor_hero.jpg"
-                alt="Aleksandra Gierczyk - portret"
-                fill
-                className="object-cover"
-              />
-            </div>
-            <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl">
-               <Image
-                src="/pics/Gabinet.jpeg"
-                alt="Gabinet psychoterapeutyczny"
-                fill
-                className="object-cover"
-              />
-            </div>
-          </div>
-          <div className="md:col-span-1">
+           <div className="md:col-span-1">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground">
               O mnie
             </h2>
@@ -46,6 +28,24 @@ export function AboutSection() {
               <p>
                 Pracuję z osobami, które zgłaszają się z powodu sytuacji kryzysowej, doświadczają poczucia braku satysfakcji z życia, mają trudność w nawiązaniu i utrzymaniu bliskich relacji, niestabilne poczucie własnej wartości, reagują silnymi emocjami, doświadczają nagłych, trudnych sytuacji, z którymi nie mogą sobie poradzić, chcą lepiej poznać i zrozumieć siebie. Pomagam osobom zmagającym się z różnymi zaburzeniami psychicznymi – PTSD, zaburzenia depresyjne, zaburzenia lękowe, zaburzenia osobowości (m.in. narcystyczne, borderline).
               </p>
+            </div>
+          </div>
+           <div className="grid grid-cols-1 gap-8">
+            <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl">
+              <Image
+                src="/pics/a_gierczyk_kolor_hero.jpg"
+                alt="Aleksandra Gierczyk - portret"
+                fill
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-video rounded-lg overflow-hidden shadow-2xl">
+               <Image
+                src="/pics/Gabinet.jpeg"
+                alt="Gabinet psychoterapeutyczny"
+                fill
+                className="object-cover"
+              />
             </div>
           </div>
         </div>
