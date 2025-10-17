@@ -19,17 +19,9 @@ export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme, incr
 
   return (
     <div
-      className={`fixed top-0 right-0 h-full bg-off-canvas-background text-off-canvas-foreground z-50 transition-transform duration-500 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'} w-full md:w-2/5 shadow-lg`}>
-      <div className="flex items-center justify-start p-4 px-8">
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={onClose}
-          className="hover:bg-white/10 h-16 w-16"
-        >
-          <X className="h-12 w-12" />
-          <span className="sr-only">Close menu</span>
-        </Button>
+      className={`fixed top-0 right-0 h-full bg-off-canvas-background text-off-canvas-foreground z-40 transition-transform duration-500 ease-in-out ${isOpen ? 'translate-x-0' : 'translate-x-full'} w-full md:w-2/5 shadow-lg`}>
+      <div className="flex items-center justify-start p-4 px-8 h-20">
+         {/* Close button moved to layout.tsx */}
       </div>
       <nav className="flex flex-col justify-between h-[calc(100%-80px)] px-8 pb-8">
         <div className="flex flex-col justify-start">
