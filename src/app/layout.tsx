@@ -91,13 +91,13 @@ export default function RootLayout({
             >
               <Menu
                 className={cn(
-                  'h-16 w-16 transition-all duration-300 transform',
+                  'h-12 w-12 transition-all duration-300 transform',
                   isMenuOpen ? 'scale-0 opacity-0 rotate-90' : 'scale-100 opacity-100 rotate-0'
                 )}
               />
               <X
                 className={cn(
-                  'absolute h-16 w-16 transition-all duration-300 transform',
+                  'absolute h-12 w-12 transition-all duration-300 transform',
                   isMenuOpen ? 'scale-100 opacity-100 rotate-0' : 'scale-0 opacity-0 -rotate-90'
                 )}
               />
