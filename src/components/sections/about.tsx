@@ -24,10 +24,10 @@ export function AboutSection() {
               O Mnie
             </h2>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
-              With over a decade of experience in clinical psychology, I specialize in helping individuals navigate life's challenges. My approach is rooted in compassion, evidence-based practices, and a collaborative partnership with my clients. I believe that everyone has the capacity for change and growth, and my role is to provide the support and tools to facilitate that journey.
+              Nazywam się Aleksandra Gierczyk. Jestem psycholożką, psychoterapeutką i certyfikowaną specjalistką psychoterapii uzależnień. Ukończyłam studia magisterskie – psychologię na Uniwersytecie im. Adama Mickiewicza w Poznaniu (specjalność: psychoterapia zaburzeń psychicznych, psychologia zdrowia i choroby). Jestem absolwentką czteroletniego Studium Psychoterapii oraz dwuletniej Szkoły Psychoterapii Grupowej w Laboratorium Psychoedukacji w Warszawie.
             </p>
             <p className="mt-4 text-lg leading-8 text-muted-foreground">
-              I hold a Master's degree in Clinical Psychology and am trained in various therapeutic modalities, including Cognitive Behavioral Therapy (CBT), mindfulness-based stress reduction, and psychodynamic therapy. This allows me to tailor my approach to your unique needs and goals.
+              Doświadczenie zawodowe zdobywałam m.in. w Klinice Psychiatrii Dorosłych w Poznaniu, Poradni MONAR, czy Wojewódzkim Ośrodku Terapii Uzależnień w Toruniu. W pracy opieram się głównie na koncepcji psychodynamicznej oraz terapii opartej na mentalizacji (MBT). Swoją pracę poddaję regularnej superwizji. Pomagam osobom zmagającym się z depresją, lękiem, zaburzeniami osobowości, PTSD, a także tym w kryzysie i pragnącym lepiej zrozumieć siebie.
             </p>
           </div>
         </div>

@@ -88,20 +88,20 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
             <div className="mt-8 space-y-4 text-lg">
                 <div className="flex items-center gap-4">
                     <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
-                    <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">
-                        ul. Przykładowa 1, 00-001 Warszawa
+                    <a href="https://www.google.com/maps/search/?api=1&query=Plac+Wolno%C5%9Bci+6,+Pozna%C5%84" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">
+                        Plac Wolności 6/123, 61-738 Poznań
                     </a>
                 </div>
                 <div className="flex items-center gap-4">
                     <Mail className="h-6 w-6 text-primary flex-shrink-0" />
-                    <a href="mailto:hello@aleksandrag.com" className="text-foreground hover:text-primary transition-colors">
-                        hello@aleksandrag.com
+                    <a href="mailto:alekssandra.gierczyk@gmail.com" className="text-foreground hover:text-primary transition-colors">
+                        alekssandra.gierczyk@gmail.com
                     </a>
                 </div>
                 <div className="flex items-center gap-4">
                     <Phone className="h-6 w-6 text-primary flex-shrink-0" />
-                    <a href="tel:+48000000000" className="text-foreground hover:text-primary transition-colors">
-                        +48 000 000 000
+                    <a href="tel:+48502993944" className="text-foreground hover:text-primary transition-colors">
+                        +48 502 993 944
                     </a>
                 </div>
             </div>
@@ -168,17 +168,17 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                       name="service"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Rodzaj terapii</FormLabel>
+                          <FormLabel>Forma terapii</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue placeholder="Wybierz rodzaj usługi" />
+                                <SelectValue placeholder="Wybierz formę terapii" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="individual">Terapia indywidualna</SelectItem>
+                              <SelectItem value="adult">Terapia indywidualna dorosłych</SelectItem>
+                              <SelectItem value="teen">Terapia młodzieży</SelectItem>
                               <SelectItem value="couples">Terapia par</SelectItem>
-                              <SelectItem value="cbt">Terapia poznawczo-behawioralna (CBT)</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -278,14 +278,14 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
           </div>
           <div className="relative h-96 lg:h-full w-full rounded-lg overflow-hidden shadow-2xl">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2443.766442433824!2d21.0122286157964!3d52.22967567975953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecc669a869f01%3A0x72f0b5d233b28b49!2sPalace%20of%20Culture%20and%20Science!5e0!3m2!1sen!2spl!4f13.1"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2433.996163351221!2d16.92214307711463!3d52.40828557201556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47045b33f31f1267%3A0x1a42354897f262b!2sPlac%20Wolno%C5%9Bci%206%2C%2061-738%20Pozna%C5%84!5e0!3m2!1sen!2spl!4v1722428807914!5m2!1sen!2spl"
               width="100%"
               height="100%"
               style={{ border: 0 }}
               allowFullScreen={true}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Mapa dojazdu"
+              title="Mapa dojazdu - Plac Wolności 6, Poznań"
             ></iframe>
           </div>
         </div>
@@ -293,5 +293,3 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
     </section>
   );
 }
-
-    

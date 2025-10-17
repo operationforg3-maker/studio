@@ -1,21 +1,21 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BrainCircuit, Users, HeartHandshake } from 'lucide-react';
+import { User, Users, HeartHandshake, CheckCircle } from 'lucide-react';
 
 const services = [
   {
+    icon: <User className="h-8 w-8 text-primary" />,
+    title: 'Dorośli',
+    description: 'Psychoterapia indywidualna dla osób dorosłych, które doświadczają problemów relacyjnych, emocjonalnych, są w kryzysie lub pragną rozwoju osobistego.',
+  },
+  {
     icon: <Users className="h-8 w-8 text-primary" />,
-    title: 'Individual Therapy',
-    description: 'One-on-one sessions to explore your thoughts, feelings, and behaviors in a confidential setting.',
+    title: 'Młodzież (od 15 r.ż.)',
+    description: 'Wsparcie psychoterapeutyczne dla nastolatków w okresie dorastania, pomagające w radzeniu sobie z wyzwaniami emocjonalnymi i społecznymi.',
   },
   {
     icon: <HeartHandshake className="h-8 w-8 text-primary" />,
-    title: 'Couples Counseling',
-    description: 'Support for partners to improve communication, resolve conflicts, and strengthen their relationship.',
-  },
-  {
-    icon: <BrainCircuit className="h-8 w-8 text-primary" />,
-    title: 'Cognitive Behavioral Therapy (CBT)',
-    description: 'A practical, goal-oriented approach to identify and change destructive thinking patterns and behaviors.',
+    title: 'Pary',
+    description: 'Terapia dla par, które chcą poprawić komunikację, rozwiązać konflikty i odbudować więź w związku.',
   },
 ];
 
@@ -27,8 +27,8 @@ export function ServicesSection() {
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground">
             Oferta
           </h2>
-          <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-2xl mx-auto">
-            I offer a range of services designed to meet your specific needs and support you on your path to wellness.
+          <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-3xl mx-auto">
+            Współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Ustalamy cele i zasady współpracy, a każdy kontrakt terapeutyczny jest indywidualnie dopasowany do Twoich potrzeb.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">

@@ -8,15 +8,15 @@ export function Footer() {
           <p>&copy; {new Date().getFullYear()} <a href="https://goreckx.pl" target="_blank" rel="noopener noreferrer" className="hover:text-primary">welldone</a>. All rights reserved.</p>
         </div>
         <div className="flex gap-4">
-          <a href="tel:+48000000000" className="hover:text-primary transition-colors">
+          <a href="tel:+48502993944" className="hover:text-primary transition-colors">
             <Phone className="h-4 w-4" />
             <span className="sr-only">Telefon</span>
           </a>
-          <a href="mailto:hello@aleksandrag.com" className="hover:text-primary transition-colors">
+          <a href="mailto:alekssandra.gierczyk@gmail.com" className="hover:text-primary transition-colors">
             <Mail className="h-4 w-4" />
             <span className="sr-only">Email</span>
           </a>
-          <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+          <a href="https://www.google.com/maps/search/?api=1&query=Plac+Wolno%C5%9Bci+6,+Pozna%C5%84" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
             <MapPin className="h-4 w-4" />
             <span className="sr-only">Mapa</span>
           </a>

@@ -19,7 +19,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
           <div className="mt-8">
             <p className="text-xl font-semibold text-foreground">Aleksandra Gierczyk</p>
             <p className="mt-2 text-md leading-8 text-muted-foreground max-w-2xl mx-auto">
-              Psycholożka. Psychoterapeutka (podejście psychodynamiczne). Certyfikowana specjalistka psychoterapii uzależnień.
+              Jestem psycholożką, psychoterapeutką i certyfikowaną specjalistką psychoterapii uzależnień. W praktyce terapeutycznej opieram się głównie na koncepcji psychodynamicznej.
             </p>
           </div>
           <div className="mt-10 flex items-center justify-center gap-x-6">
