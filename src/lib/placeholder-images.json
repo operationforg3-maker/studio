@@ -3,7 +3,7 @@
     {
       "id": "aleksandra-portrait",
       "description": "Professional portrait of Aleksandra Gierczyk",
-      "imageUrl": "https://picsum.photos/seed/ag-portrait/400/500",
+      "imageUrl": "/pics/a_gierczyk_kolor_hero.jpg",
       "imageHint": "professional portrait"
     },
     {
@@ -11,6 +11,12 @@
       "description": "Abstract background image for the hero section",
       "imageUrl": "https://picsum.photos/seed/hero-banner/1600/900",
       "imageHint": "calm abstract"
+    },
+    {
+      "id": "gabinet-photo",
+      "description": "Photo of the therapy office",
+      "imageUrl": "/pics/Gabinet.jpeg",
+      "imageHint": "therapy office"
     }
   ]
 }
