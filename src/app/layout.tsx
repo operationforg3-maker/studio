@@ -64,6 +64,10 @@ export default function RootLayout({
     setFontSize(prevSize => Math.max(prevSize - 1, 12)); // Cap min font size
   };
 
+  const resetFontSize = () => {
+    setFontSize(16); // Reset to default font size
+  };
+
   return (
     <html lang="pl" className="">
       <head>
@@ -121,6 +125,7 @@ export default function RootLayout({
           currentTheme={theme}
           increaseFontSize={increaseFontSize}
           decreaseFontSize={decreaseFontSize}
+          resetFontSize={resetFontSize}
         />
        
         <Toaster />

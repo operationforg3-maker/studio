@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { X, Sun, Moon, Plus, Minus } from 'lucide-react';
+import { X, Sun, Moon, Plus, Minus, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 interface OffCanvasMenuProps {
@@ -11,9 +11,10 @@ interface OffCanvasMenuProps {
   currentTheme: string;
   increaseFontSize: () => void;
   decreaseFontSize: () => void;
+  resetFontSize: () => void;
 }
 
-export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme, increaseFontSize, decreaseFontSize }: OffCanvasMenuProps) {
+export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme, increaseFontSize, decreaseFontSize, resetFontSize }: OffCanvasMenuProps) {
   const navLinkClasses =
     'text-3xl font-semibold transition-colors py-3 block hover:text-off-canvas-accent';
 
@@ -48,6 +49,10 @@ export function OffCanvasMenu({ isOpen, onClose, toggleTheme, currentTheme, incr
                     <Button variant="ghost" size="icon" onClick={decreaseFontSize} className="text-off-canvas-foreground hover:bg-white/10 hover:text-off-canvas-accent">
                         <Minus className="h-6 w-6" />
                         <span className="sr-only">Decrease font size</span>
+                    </Button>
+                     <Button variant="ghost" size="icon" onClick={resetFontSize} className="text-off-canvas-foreground hover:bg-white/10 hover:text-off-canvas-accent">
+                        <RotateCcw className="h-6 w-6" />
+                        <span className="sr-only">Reset font size</span>
                     </Button>
                      <Button variant="ghost" size="icon" onClick={increaseFontSize} className="text-off-canvas-foreground hover:bg-white/10 hover:text-off-canvas-accent">
                         <Plus className="h-6 w-6" />
