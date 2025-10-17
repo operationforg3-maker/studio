@@ -78,13 +78,11 @@ export function AnimatedShapes() {
     
     checkMobile();
     window.addEventListener('resize', checkMobile);
-    document.addEventListener('click', randomizeShapes);
     
     return () => {
       window.removeEventListener('resize', checkMobile);
-      document.removeEventListener('click', randomizeShapes);
     };
-  }, [randomizeShapes, isMobile]);
+  }, [isMobile]);
   
   useEffect(() => {
       randomizeShapes();
@@ -134,7 +132,7 @@ export function AnimatedShapes() {
   }, []);
 
   return (
-    <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background">
+    <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background" onClick={randomizeShapes}>
       {shapes.map(shape => (
         <div key={shape.id} style={shape.style} />
       ))}
