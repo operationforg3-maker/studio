@@ -30,7 +30,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Mail, Send, CalendarIcon } from 'lucide-react';
+import { Mail, Send, CalendarIcon, Phone, MapPin } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
@@ -77,194 +77,221 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
   return (
     <section id="contact" className="relative w-full py-16 sm:py-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline">
-            Kontakt
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Masz pytanie lub chcesz umówić się na konsultację? Wypełnij formularz lub napisz do mnie bezpośrednio.
-          </p>
-          <div className="mt-6 flex items-center justify-center gap-2 text-muted-foreground">
-            <Mail className="h-5 w-5" />
-            <a
-              href="mailto:hello@aleksandrag.com"
-              className="font-medium text-foreground hover:text-primary transition-colors"
-            >
-              hello@aleksandrag.com
-            </a>
-          </div>
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div className="max-w-xl">
+            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline">
+              Kontakt
+            </h2>
+            <p className="mt-4 text-lg text-muted-foreground">
+              Masz pytanie lub chcesz umówić się na konsultację? Wypełnij formularz lub skorzystaj z danych kontaktowych.
+            </p>
+            <div className="mt-8 space-y-4 text-lg">
+                <div className="flex items-center gap-4">
+                    <MapPin className="h-6 w-6 text-primary flex-shrink-0" />
+                    <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-primary transition-colors">
+                        ul. Przykładowa 1, 00-001 Warszawa
+                    </a>
+                </div>
+                <div className="flex items-center gap-4">
+                    <Mail className="h-6 w-6 text-primary flex-shrink-0" />
+                    <a href="mailto:hello@aleksandrag.com" className="text-foreground hover:text-primary transition-colors">
+                        hello@aleksandrag.com
+                    </a>
+                </div>
+                <div className="flex items-center gap-4">
+                    <Phone className="h-6 w-6 text-primary flex-shrink-0" />
+                    <a href="tel:+48000000000" className="text-foreground hover:text-primary transition-colors">
+                        +48 000 000 000
+                    </a>
+                </div>
+            </div>
 
-          <Dialog open={isOpen} onOpenChange={onOpenChange}>
-            <DialogTrigger asChild>
-              <Button size="lg" className="mt-10">
-                <Send className="mr-2 h-4 w-4" />
-                Umów Konsultację
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
-              <DialogHeader>
-                <DialogTitle>Umów Konsultację</DialogTitle>
-                <DialogDescription>
-                  Wypełnij poniższy formularz, aby umówić się na konsultację. Skontaktuję się z Tobą, aby potwierdzić termin.
-                </DialogDescription>
-              </DialogHeader>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Imię i nazwisko</FormLabel>
-                        <FormControl>
-                          <Input placeholder="Jan Kowalski" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Dialog open={isOpen} onOpenChange={onOpenChange}>
+              <DialogTrigger asChild>
+                <Button size="lg" className="mt-10">
+                  <Send className="mr-2 h-4 w-4" />
+                  Umów Konsultację
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle>Umów Konsultację</DialogTitle>
+                  <DialogDescription>
+                    Wypełnij poniższy formularz, aby umówić się na konsultację. Skontaktuję się z Tobą, aby potwierdzić termin.
+                  </DialogDescription>
+                </DialogHeader>
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                     <FormField
                       control={form.control}
-                      name="email"
+                      name="name"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Adres Email</FormLabel>
+                          <FormLabel>Imię i nazwisko</FormLabel>
                           <FormControl>
-                            <Input placeholder="jan.kowalski@example.com" {...field} />
+                            <Input placeholder="Jan Kowalski" {...field} />
                           </FormControl>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
+                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Adres Email</FormLabel>
+                            <FormControl>
+                              <Input placeholder="jan.kowalski@example.com" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="phone"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Numer telefonu (opcjonalnie)</FormLabel>
+                            <FormControl>
+                              <Input placeholder="+48 123 456 789" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
                     <FormField
                       control={form.control}
-                      name="phone"
+                      name="service"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Numer telefonu (opcjonalnie)</FormLabel>
-                          <FormControl>
-                            <Input placeholder="+48 123 456 789" {...field} />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
-                  <FormField
-                    control={form.control}
-                    name="service"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Rodzaj terapii</FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
-                          <FormControl>
-                            <SelectTrigger>
-                              <SelectValue placeholder="Wybierz rodzaj usługi" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="individual">Terapia indywidualna</SelectItem>
-                            <SelectItem value="couples">Terapia par</SelectItem>
-                            <SelectItem value="cbt">Terapia poznawczo-behawioralna (CBT)</SelectItem>
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormField
-                      control={form.control}
-                      name="preferredDate"
-                      render={({ field }) => (
-                        <FormItem className="flex flex-col">
-                          <FormLabel>Preferowana data</FormLabel>
-                          <Popover>
-                            <PopoverTrigger asChild>
-                              <FormControl>
-                                <Button
-                                  variant={"outline"}
-                                  className={cn(
-                                    "pl-3 text-left font-normal",
-                                    !field.value && "text-muted-foreground"
-                                  )}
-                                >
-                                  {field.value ? (
-                                    format(field.value, "PPP")
-                                  ) : (
-                                    <span>Wybierz datę</span>
-                                  )}
-                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                                </Button>
-                              </FormControl>
-                            </PopoverTrigger>
-                            <PopoverContent className="w-auto p-0" align="start">
-                              <Calendar
-                                mode="single"
-                                selected={field.value}
-                                onSelect={field.onChange}
-                                disabled={(date) =>
-                                  date < new Date() || date < new Date("1900-01-01")
-                                }
-                                initialFocus
-                              />
-                            </PopoverContent>
-                          </Popover>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                    <FormField
-                      control={form.control}
-                      name="preferredTime"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Preferowana pora</FormLabel>
+                          <FormLabel>Rodzaj terapii</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue placeholder="Wybierz porę dnia" />
+                                <SelectValue placeholder="Wybierz rodzaj usługi" />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="morning">Poranek (9:00 - 12:00)</SelectItem>
-                              <SelectItem value="afternoon">Popołudnie (12:00 - 16:00)</SelectItem>
-                              <SelectItem value="evening">Wieczór (16:00 - 20:00)</SelectItem>
+                              <SelectItem value="individual">Terapia indywidualna</SelectItem>
+                              <SelectItem value="couples">Terapia par</SelectItem>
+                              <SelectItem value="cbt">Terapia poznawczo-behawioralna (CBT)</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
                         </FormItem>
                       )}
                     />
-                  </div>
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Twoja wiadomość</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            placeholder="Opisz krótko, w czym mogę Ci pomóc..."
-                            className="min-h-[100px]"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
-                    <Send className="mr-2 h-4 w-4" />
-                    Wyślij wiadomość
-                  </Button>
-                </form>
-              </Form>
-            </DialogContent>
-          </Dialog>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <FormField
+                        control={form.control}
+                        name="preferredDate"
+                        render={({ field }) => (
+                          <FormItem className="flex flex-col">
+                            <FormLabel>Preferowana data</FormLabel>
+                            <Popover>
+                              <PopoverTrigger asChild>
+                                <FormControl>
+                                  <Button
+                                    variant={"outline"}
+                                    className={cn(
+                                      "pl-3 text-left font-normal",
+                                      !field.value && "text-muted-foreground"
+                                    )}
+                                  >
+                                    {field.value ? (
+                                      format(field.value, "PPP")
+                                    ) : (
+                                      <span>Wybierz datę</span>
+                                    )}
+                                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                  </Button>
+                                </FormControl>
+                              </PopoverTrigger>
+                              <PopoverContent className="w-auto p-0" align="start">
+                                <Calendar
+                                  mode="single"
+                                  selected={field.value}
+                                  onSelect={field.onChange}
+                                  disabled={(date) =>
+                                    date < new Date() || date < new Date("1900-01-01")
+                                  }
+                                  initialFocus
+                                />
+                              </PopoverContent>
+                            </Popover>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={form.control}
+                        name="preferredTime"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Preferowana pora</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger>
+                                  <SelectValue placeholder="Wybierz porę dnia" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="morning">Poranek (9:00 - 12:00)</SelectItem>
+                                <SelectItem value="afternoon">Popołudnie (12:00 - 16:00)</SelectItem>
+                                <SelectItem value="evening">Wieczór (16:00 - 20:00)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                    <FormField
+                      control={form.control}
+                      name="message"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Twoja wiadomość</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Opisz krótko, w czym mogę Ci pomóc..."
+                              className="min-h-[100px]"
+                              {...field}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
+                      <Send className="mr-2 h-4 w-4" />
+                      Wyślij wiadomość
+                    </Button>
+                  </form>
+                </Form>
+              </DialogContent>
+            </Dialog>
+          </div>
+          <div className="relative h-96 lg:h-full w-full rounded-lg overflow-hidden shadow-2xl">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2443.766442433824!2d21.0122286157964!3d52.22967567975953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x471ecc669a869f01%3A0x72f0b5d233b28b49!2sPalace%20of%20Culture%20and%20Science!5e0!3m2!1sen!2spl!4f13.1"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={true}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Mapa dojazdu"
+            ></iframe>
+          </div>
         </div>
       </div>
     </section>
   );
 }
+
+    
