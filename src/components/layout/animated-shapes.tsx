@@ -17,6 +17,7 @@ const colors = [
   'hsla(var(--primary) / 0.5)',
   'hsla(var(--secondary) / 0.5)',
   'hsla(var(--accent) / 0.5)',
+  'hsla(var(--chart-1) / 0.5)'
 ];
 
 type ShapeAnimationParams = {
@@ -36,14 +37,14 @@ type Shape = {
   animationParams: ShapeAnimationParams;
 };
 
-const createRandomShape = (id: number, isMobile: boolean): Shape => {
+const createRandomShape = (id: number, isMobile: boolean, color: string): Shape => {
   const baseSize = isMobile ? 50 + Math.random() * 30 : 60 + Math.random() * 40; // vw/vh
   return {
     id,
     style: {},
     animationParams: {
       clipPath: polygons[Math.floor(Math.random() * polygons.length)],
-      color: colors[Math.floor(Math.random() * colors.length)],
+      color: color,
       baseSize: baseSize,
       speedX: 0.05 + Math.random() * 0.1,
       speedY: 0.05 + Math.random() * 0.1,
@@ -63,7 +64,8 @@ export function AnimatedShapes() {
   const randomizeShapes = useCallback(() => {
     // Determine the number of shapes based on screen size
     const shapeCount = isMobile ? 3 : 4;
-    const newShapes = Array.from({ length: shapeCount }, (_, i) => createRandomShape(i + 1, isMobile));
+    const shuffledColors = [...colors].sort(() => 0.5 - Math.random());
+    const newShapes = Array.from({ length: shapeCount }, (_, i) => createRandomShape(i + 1, isMobile, shuffledColors[i]));
     setShapes(newShapes);
   }, [isMobile]);
 
@@ -142,7 +144,7 @@ export function AnimatedShapes() {
       clearTimeout(timeoutId);
       setIsMounted(false);
     };
-  }, []);
+  }, [isMounted]);
 
   return (
     <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background">
