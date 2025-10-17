@@ -6,7 +6,7 @@ import { HeroSection } from '@/components/sections/hero';
 import { AboutSection } from '@/components/sections/about';
 import { ServicesSection } from '@/components/sections/services';
 import { ContactSection } from '@/components/sections/contact';
-import { Footer } from '@/components/layout/footer';
+
 
 export default function Home() {
   const [isContactOpen, setContactOpen] = useState(false);
@@ -19,7 +19,6 @@ export default function Home() {
         <ServicesSection />
         <ContactSection isOpen={isContactOpen} onOpenChange={setContactOpen} />
       </main>
-      <Footer />
     </>
   );
 }

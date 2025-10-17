@@ -6,6 +6,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { Analytics } from '@vercel/analytics/react';
 import { Header } from '@/components/layout/header';
+import { Footer } from '@/components/layout/footer';
 import { OffCanvasMenu } from '@/components/layout/off-canvas-menu';
 import { AnimatedShapes } from '@/components/layout/animated-shapes';
 import { Button } from '@/components/ui/button';
@@ -110,6 +111,7 @@ export default function RootLayout({
             className={`relative min-h-screen transition-all duration-500 ease-in-out transform-gpu ${isMenuOpen ? 'scale-90 -translate-x-full rounded-2xl overflow-hidden md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
             <Header onMenuOpen={handleMenuOpen} isMenuOpen={isMenuOpen} />
             <div className="relative z-10">{children}</div>
+            {!isMenuOpen && <Footer />}
              {isMenuOpen && (
               <div
                 className="absolute inset-0 z-40"
