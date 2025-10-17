@@ -58,7 +58,6 @@ const createRandomShape = (id: number, isMobile: boolean, color: string): Shape 
 
 export function AnimatedShapes() {
   const [shapes, setShapes] = useState<Shape[]>([]);
-  const [isMounted, setIsMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   const randomizeShapes = useCallback(() => {
@@ -80,8 +79,6 @@ export function AnimatedShapes() {
     checkMobile();
     window.addEventListener('resize', checkMobile);
     document.addEventListener('click', randomizeShapes);
-    
-    // Initial randomization is now tied to isMobile state change
     
     return () => {
       window.removeEventListener('resize', checkMobile);
@@ -106,6 +103,7 @@ export function AnimatedShapes() {
             const size = baseSize + sizeVariation;
             
             const newStyle: React.CSSProperties = {
+                position: 'absolute',
                 width: `${size}vmax`,
                 height: `${size}vmax`,
                 top: `${50 + Math.sin(t * speedY + phaseY) * 50}%`,
@@ -114,37 +112,26 @@ export function AnimatedShapes() {
                 clipPath: clipPath,
                 backgroundColor: color,
                 borderRadius: '3rem', 
+                willChange: 'transform, top, left, width, height',
+                opacity: 1, // Always visible
             };
           
             return {
                 ...shape,
-                style: {
-                    ...newStyle,
-                    position: 'absolute',
-                    transition: 'opacity 1.5s ease-in-out',
-                    willChange: 'transform, top, left, width, height',
-                    opacity: isMounted ? 1 : 0,
-                }
+                style: newStyle
             };
         })
       );
 
       animationFrameId = requestAnimationFrame(animate);
     };
-
-    const startAnimation = () => {
-        setIsMounted(true);
-        animationFrameId = requestAnimationFrame(animate);
-    }
     
-    const timeoutId = setTimeout(startAnimation, 100);
+    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      clearTimeout(timeoutId);
-      setIsMounted(false);
     };
-  }, [isMounted]);
+  }, []);
 
   return (
     <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background">
