@@ -4,12 +4,13 @@
 import { useState, useEffect, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 
+// Irregular quadrilaterals with rounded corners effect via clip-path
 const polygons = [
-  'polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%)', // Pentagon
-  'polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%)', // Trapezoid
-  'polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)', // Diamond
-  'polygon(0% 0%, 100% 0%, 100% 75%, 75% 75%, 75% 100%, 50% 75%, 0% 75%)', // 'T' shape
-  'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)', // Hexagon
+  'polygon(0% 15%, 100% 0%, 85% 100%, 15% 85%)',
+  'polygon(10% 0%, 90% 10%, 100% 90%, 0% 80%)',
+  'polygon(20% 20%, 80% 0%, 100% 80%, 0% 100%)',
+  'polygon(0% 0%, 80% 10%, 90% 90%, 20% 80%)',
+  'polygon(15% 0%, 100% 15%, 85% 100%, 0% 85%)',
 ];
 
 const colors = [
@@ -35,19 +36,20 @@ type Shape = {
   animationParams: ShapeAnimationParams;
 };
 
-const createRandomShape = (id: number): Shape => {
+const createRandomShape = (id: number, isMobile: boolean): Shape => {
+  const baseSize = isMobile ? 30 + Math.random() * 20 : 40 + Math.random() * 30; // vw/vh
   return {
     id,
     style: {},
     animationParams: {
       clipPath: polygons[Math.floor(Math.random() * polygons.length)],
       color: colors[Math.floor(Math.random() * colors.length)],
-      baseSize: 10 + Math.random() * 10,
-      speedX: 0.1 + Math.random() * 0.4,
-      speedY: 0.1 + Math.random() * 0.4,
+      baseSize: baseSize,
+      speedX: 0.05 + Math.random() * 0.1,
+      speedY: 0.05 + Math.random() * 0.1,
       phaseX: Math.random() * 2 * Math.PI,
       phaseY: Math.random() * 2 * Math.PI,
-      rotationSpeed: 5 + Math.random() * 15,
+      rotationSpeed: 1 + Math.random() * 4,
     },
   };
 };
@@ -59,23 +61,35 @@ export function AnimatedShapes() {
   const [isMobile, setIsMobile] = useState(false);
 
   const randomizeShapes = useCallback(() => {
-    const newShapes = Array.from({ length: 4 }, (_, i) => createRandomShape(i + 1));
+    // Determine the number of shapes based on screen size
+    const shapeCount = isMobile ? 2 : 3;
+    const newShapes = Array.from({ length: shapeCount }, (_, i) => createRandomShape(i + 1, isMobile));
     setShapes(newShapes);
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
-    randomizeShapes();
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    const checkMobile = () => {
+        const mobileState = window.innerWidth < 768;
+        if (mobileState !== isMobile) {
+            setIsMobile(mobileState);
+        }
+    }
+    
     checkMobile();
     window.addEventListener('resize', checkMobile);
-
     document.addEventListener('click', randomizeShapes);
+    
+    // Initial randomization is now tied to isMobile state change
     
     return () => {
       window.removeEventListener('resize', checkMobile);
       document.removeEventListener('click', randomizeShapes);
     };
-  }, [randomizeShapes]);
+  }, [randomizeShapes, isMobile]);
+  
+  useEffect(() => {
+      randomizeShapes();
+  }, [isMobile, randomizeShapes]);
 
   useEffect(() => {
     let animationFrameId: number;
@@ -83,23 +97,22 @@ export function AnimatedShapes() {
     const animate = (time: number) => {
       setShapes(prevShapes => 
         prevShapes.map((shape) => {
-            if (isMobile && shape.id > 2) {
-                return {...shape, style: {...shape.style, opacity: 0}};
-            }
-
             const t = time * 0.0001;
             const { baseSize, speedX, speedY, phaseX, phaseY, clipPath, color, rotationSpeed } = shape.animationParams;
             
-            const size = baseSize + Math.sin(t * 0.5 + phaseY) * (baseSize * 0.5); // Varies size more
+            // Slower, more fluid size and position changes
+            const sizeVariation = Math.sin(t * 0.2 + phaseY) * (baseSize * 0.1);
+            const size = baseSize + sizeVariation;
             
             const newStyle: React.CSSProperties = {
-                width: `${size}rem`,
-                height: `${size}rem`,
-                top: `${50 + Math.sin(t * speedY + phaseY) * 45}%`,
-                left: `${50 + Math.cos(t * speedX + phaseX) * 45}%`,
+                width: `${size}vmax`,
+                height: `${size}vmax`,
+                top: `${50 + Math.sin(t * speedY + phaseY) * 35}%`,
+                left: `${50 + Math.cos(t * speedX + phaseX) * 35}%`,
                 transform: `translate(-50%, -50%) rotate(${t * rotationSpeed}deg)`,
                 clipPath: clipPath,
                 backgroundColor: color,
+                borderRadius: '2rem', // Add rounded corners to the div itself
             };
           
             return {
@@ -107,7 +120,7 @@ export function AnimatedShapes() {
                 style: {
                     ...newStyle,
                     position: 'absolute',
-                    transition: 'all 4s linear, opacity 1s ease-in-out',
+                    transition: 'opacity 1.5s ease-in-out, clip-path 1s ease-in-out',
                     willChange: 'transform, top, left, width, height',
                     opacity: isMounted ? 1 : 0,
                 }
@@ -123,13 +136,15 @@ export function AnimatedShapes() {
         animationFrameId = requestAnimationFrame(animate);
     }
     
+    // Add a delay to ensure the page is ready before starting the animation (loader effect)
     const timeoutId = setTimeout(startAnimation, 100);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
       clearTimeout(timeoutId);
+      setIsMounted(false); // Reset mount state on cleanup
     };
-  }, [isMounted, isMobile]);
+  }, []); // Run animation loop only once
 
   return (
     <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background">
