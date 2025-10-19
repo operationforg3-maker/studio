@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -16,7 +15,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
       className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground overflow-hidden"
     >
       <div className="relative container mx-auto px-4 z-10">
-        <div className="grid md:grid-cols-2 gap-4 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
           <div className="relative flex justify-center md:justify-end order-1 md:order-1">
              <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 group">
                 <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
