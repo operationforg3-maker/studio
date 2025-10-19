@@ -16,7 +16,7 @@ export function AboutSection() {
             <div className="space-y-4 text-center">
                 <p>W pracy terapeutycznej opieram się głównie na <strong>koncepcji psychodynamicznej</strong> oraz <strong>terapii opartej na mentalizacji</strong> (MBT – Mentalization Based Treatment). <br />Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.</p>
                 <p>Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, co oznacza, że podczas konsultacji podaję dokładny czas trwania procesu. <br />Prowadzę zarówno terapię <strong>krótkoterminową</strong> (ok. 20 sesji), jak i <strong>długoterminową</strong> (ponad 40 sesji).</p>
-                <p>Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów Polskiego Towarzystwa Psychologicznego (<u>PTP</u>).</p>
+                <p>Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów <strong>Polskiego Towarzystwa Psychologicznego</strong> (PTP).</p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 items-center">
