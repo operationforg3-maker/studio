@@ -68,33 +68,15 @@ export function ServicesSection() {
         </div>
         
         <div className="mt-20 max-w-4xl mx-auto">
-          <h3 className="text-3xl font-bold text-center text-foreground mb-8">Jak pracuję?</h3>
-           <div className="space-y-8 text-lg text-muted-foreground">
+          <h3 className="text-3xl font-bold text-center text-foreground mb-8">Cennik</h3>
+          <div className="space-y-8 text-lg text-muted-foreground">
               <div>
-                <h4 className="flex items-center gap-3 text-xl font-semibold text-foreground mb-3">
-                  <Info className="h-6 w-6 text-primary" />
-                  Podejście i metody pracy
-                </h4>
-                <p>W pracy terapeutycznej opieram się głównie na koncepcji psychodynamicznej oraz terapii opartej na mentalizacji (MBT – Mentalization Based Treatment). Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.</p>
-              </div>
-              <div>
-                <h4 className="flex items-center gap-3 text-xl font-semibold text-foreground mb-3">
-                  <BookOpen className="h-6 w-6 text-primary" />
-                  Przebieg terapii
-                </h4>
-                <p>Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, oznacza to, że podczas konsultacji podaję dokładny czas trwania procesu psychoterapii. Prowadzę zarówno terapię krótkoterminową (ok. 20 sesji) oraz terapię długoterminową (ponad 40 sesji).</p>
-              </div>
-              <div>
-                <h4 className="flex items-center gap-3 text-xl font-semibold text-foreground mb-3">
+                <h4 className="flex items-center justify-center gap-3 text-xl font-semibold text-foreground mb-3">
                   <DollarSign className="h-6 w-6 text-primary" />
-                  Cennik
+                  Koszt jednej konsultacji lub sesji psychoterapii wynosi 220 zł.
                 </h4>
-                <p>Koszt jednej konsultacji lub sesji psychoterapii wynosi 220 zł.</p>
               </div>
             </div>
-           <p className="text-center mt-8 text-lg text-muted-foreground">
-             Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów Polskiego Towarzystwa Psychologicznego (PTP).
-          </p>
         </div>
       </div>
     </section>

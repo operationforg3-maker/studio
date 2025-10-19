@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Info, BookOpen, DollarSign } from 'lucide-react';
@@ -12,6 +13,12 @@ export function AboutSection() {
           </h2>
           <div className="text-lg leading-8 text-muted-foreground space-y-12">
             
+            <div className="space-y-4 text-center">
+                <p>W pracy terapeutycznej opieram się głównie na koncepcji psychodynamicznej oraz terapii opartej na mentalizacji (MBT – Mentalization Based Treatment). Dbani o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.</p>
+                <p>Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, oznacza to, że podczas konsultacji podaję dokładny czas trwania procesu psychoterapii. Prowadzę zarówno terapię krótkoterminową (ok 20 sesji) oraz terapię długoterminową (ponad 40 sesji).</p>
+                <p>Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów Polskiego Towarzystwa Psychologicznego (PTP).</p>
+            </div>
+
             <div className="grid md:grid-cols-3 gap-8 items-center">
               <div className="md:col-span-1">
                  <div className="relative w-full aspect-[4/5] max-w-xs mx-auto group">
