@@ -32,6 +32,8 @@ export default function RootLayout({
   }, []);
 
   useEffect(() => {
+    document.body.classList.remove('light', 'dark');
+    document.body.classList.add(theme);
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
