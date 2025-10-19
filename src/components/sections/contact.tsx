@@ -35,6 +35,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
+import { MapComponent } from './map';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Imię i nazwisko musi mieć co najmniej 2 znaki.' }),
@@ -285,17 +286,7 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
               <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
               <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
               <div className="relative bg-background rounded-lg shadow-lg h-full w-full overflow-hidden">
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2433.996163351221!2d16.92214307711463!3d52.40828557201556!2m3!1f0!2f0!3f0!3m2!i1024!2i768!4f13.1!3m3!1m2!1s0x47045b33f31f1267%3A0x1a42354897f262b!2sPlac%20Wolno%C5%9Bci%206%2C%2061-738%20Pozna%C5%84!5e0!3m2!1sen!2spl!4v1722428807914!5m2!1sen!2spl"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen={true}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  title="Mapa dojazdu - Plac Wolności 6, Poznań"
-                  className="grayscale hover:grayscale-0 transition-all duration-300"
-                ></iframe>
+                <MapComponent />
               </div>
           </div>
         </div>

@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  env: {
+    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: 'AIzaSyAe1ROl0x2iPL5QEKJsX4abZyS6zao6Xjw',
+  },
 };
 
 export default nextConfig;
