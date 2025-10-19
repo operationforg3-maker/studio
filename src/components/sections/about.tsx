@@ -19,10 +19,11 @@ export function AboutSection() {
                 <p>Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów Polskiego Towarzystwa Psychologicznego (PTP).</p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8 items-center">
+            <div className="grid md:grid-cols-2 gap-8 items-center">
               <div className="md:col-span-1">
                  <div className="relative w-full aspect-[4/5] max-w-xs mx-auto group">
-                    <div className="absolute -inset-2.5 bg-gradient-to-br from-secondary to-primary opacity-75 blur rounded-lg group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                    <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
+                     <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
                     <div className="relative aspect-[4/5] bg-background rounded-lg p-2 shadow-lg">
                       <Image
                         src="/pics/a_gierczyk_kolor_hero.jpg"
@@ -34,16 +35,21 @@ export function AboutSection() {
                     </div>
                   </div>
               </div>
-              <div className="md:col-span-2 space-y-4">
+              <div className="md:col-span-1 space-y-4">
                 <h3 className="text-2xl font-semibold text-foreground">Wykształcenie</h3>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>Ukończyłam studia magisterskie – psychologię na Uniwersytecie im. Adama Mickiewicza w Poznaniu (specjalność: psychoterapia zaburzeń psychicznych, psychologia zdrowia i choroby).</li>
                   <li>Jestem absolwentką 4-letniego Studium Psychoterapii oraz 2-letniej Szkoły Psychoterapii Grupowej w Laboratorium Psychoedukacji w Warszawie (ośrodek szkolący, rekomendowany przez Sekcję Psychoterapii Polskiego Towarzystwa Psychologicznego oraz atestowany przez Sekcję Naukową Psychoterapii Polskiego Towarzystwa Psychiatrycznego).</li>
+                </ul>
+              </div>
+            </div>
+
+             <div className="space-y-4">
+                <ul className="list-disc pl-5 space-y-2">
                    <li>Jestem w trakcie zaawansowanego szkolenia z zakresu terapii MBT: Akademia Mentalizacji Anny Król-Kuczkowskiej (2025-2026).</li>
                   <li>Ukończyłam Studium Terapii Uzależnień, które przygotowało mnie do pracy z osobami uzależnionymi i rodzinami osób uzależnionych. Moje kwalifikacje potwierdza, uzyskany w 2019r., certyfikat specjalisty psychoterapii uzależnień, wydany przez Krajowe Biuro do Spraw Przeciwdziałania Narkomanii (nr certyfikatu: SP/1649/2019).</li>
                 </ul>
               </div>
-            </div>
 
             <div className="space-y-4">
               <h3 className="text-2xl font-semibold text-foreground">Staże kliniczne i doświadczenie</h3>

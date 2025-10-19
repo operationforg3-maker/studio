@@ -16,7 +16,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
       className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground overflow-hidden"
     >
       <div className="relative container mx-auto px-4 z-10">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+        <div className="grid md:grid-cols-2 gap-4 items-center">
           <div className="relative flex justify-center md:justify-end order-1 md:order-1">
              <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 group">
                 <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
@@ -40,16 +40,16 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
               <p className="text-xl font-semibold text-primary sm:text-2xl">
                 psycholog, psychoterapeutka, <br />specjalistka psychoterapii uzależnień
               </p>
-              <p className="text-lg leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
+              <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
                   Prowadzę prywatną praktykę w centrum Poznania oraz online.
               </p>
             </div>
             <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
-                <Button size="lg" onClick={onContactOpen} className="rounded-lg">
+                <Button size="lg" onClick={onContactOpen} className="rounded-md">
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
                 <a href="tel:+48502993944">
-                  <Button size="lg" variant="outline" className="rounded-lg">
+                  <Button size="lg" variant="outline" className="rounded-md">
                       <Phone className="mr-2 h-5 w-5" /> 502 993 944
                   </Button>
                 </a>
