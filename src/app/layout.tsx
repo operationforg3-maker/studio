@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { Analytics } from '@vercel/analytics/react';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/react';
 import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { OffCanvasMenu } from '@/components/layout/off-canvas-menu';
@@ -12,6 +12,8 @@ import { AnimatedShapes } from '@/components/layout/animated-shapes';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { initializeFirebase } from '@/firebase';
+import { getAnalytics, isSupported } from "firebase/analytics";
 
 export default function RootLayout({
   children,
@@ -21,6 +23,15 @@ export default function RootLayout({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState('light');
   const [fontSize, setFontSize] = useState(16); // Default font size in pixels
+
+  useEffect(() => {
+    initializeFirebase();
+    isSupported().then(supported => {
+      if (supported) {
+        getAnalytics();
+      }
+    })
+  }, []);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme') || 'light';
@@ -133,7 +144,7 @@ export default function RootLayout({
         />
        
         <Toaster />
-        <Analytics />
+        <VercelAnalytics />
       </body>
     </html>
   );
