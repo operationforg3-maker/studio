@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -47,9 +48,9 @@ export function ServicesSection() {
             <h3 className="text-3xl font-bold text-center text-foreground mb-8">Komu pomagam?</h3>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {targetGroups.map((group) => (
-                <Card key={group.title} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2 flex flex-col items-center justify-center p-6">
+                <Card key={group.title} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2 flex flex-col items-center justify-center p-6 rounded-lg">
                   {group.icon}
-                  <CardTitle className="mt-4 text-xl font-semibold text-foreground">{group.title}</CardTitle>
+                  <CardTitle className="mt-4 text-xl font-semibold text-foreground text-center">{group.title}</CardTitle>
                 </Card>
               ))}
             </div>
@@ -57,12 +58,12 @@ export function ServicesSection() {
 
         <div className="mt-20">
             <h3 className="text-3xl font-bold text-center text-foreground mb-8">Specjalizacja</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 text-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {specializations.map((item, index) => (
-                    <div key={index} className="flex items-start">
-                        <CheckCircle className="h-6 w-6 text-primary mr-3 mt-1 flex-shrink-0" />
-                        <span>{item}</span>
-                    </div>
+                    <Card key={index} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2 flex flex-col items-center justify-center p-6 rounded-lg text-center">
+                      <CheckCircle className="h-8 w-8 text-primary mb-4" />
+                      <p className="text-base font-medium text-foreground">{item}</p>
+                    </Card>
                 ))}
             </div>
         </div>
