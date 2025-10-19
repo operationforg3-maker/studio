@@ -1,5 +1,4 @@
-{
-  "placeholderImages": [
+export const placeholderImages = [
     {
       "id": "aleksandra-portrait",
       "description": "Professional portrait of Aleksandra Gierczyk",
@@ -18,5 +17,4 @@
       "imageUrl": "/pics/Gabinet.jpeg",
       "imageHint": "therapy office"
     }
-  ]
-}
+  ];

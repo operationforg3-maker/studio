@@ -30,6 +30,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                       className="object-cover object-top rounded-full"
                       sizes="(max-width: 768px) 60vw, 33vw"
                       data-ai-hint={heroImage.imageHint}
+                      priority
                   />}
                 </div>
              </div>
