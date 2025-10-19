@@ -69,7 +69,7 @@ export function ServicesSection() {
         </div>
         
         <div className="mt-24">
-          <div className="max-w-4xl mx-auto bg-card/50 backdrop-blur-sm rounded-xl shadow-lg p-8 sm:p-12 border border-border/20">
+          <div className="max-w-4xl mx-auto rounded-xl p-8 sm:p-12">
             <h3 className="text-3xl font-bold text-center text-foreground mb-4">Cennik</h3>
             <div className="text-center">
               <div className="flex items-center justify-center gap-3 text-xl font-semibold text-foreground">
