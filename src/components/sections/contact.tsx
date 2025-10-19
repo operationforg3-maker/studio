@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useForm } from 'react-hook-form';
@@ -107,7 +108,7 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
 
             <Dialog open={isOpen} onOpenChange={onOpenChange}>
               <DialogTrigger asChild>
-                <Button size="lg" className="mt-10 rounded-lg">
+                <Button size="lg" className="mt-10">
                   <Send className="mr-2 h-4 w-4" />
                   Umów Konsultację
                 </Button>
@@ -116,14 +117,6 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                 <DialogHeader>
                   <DialogTitle>Umów Konsultację</DialogTitle>
                 </DialogHeader>
-                <div className="text-center py-2">
-                  <p className="text-sm text-muted-foreground">
-                    Preferujesz kontakt telefoniczny? Zadzwoń:
-                  </p>
-                  <a href="tel:+48502993944" className="text-lg font-semibold text-primary hover:underline">
-                    +48 502 993 944
-                  </a>
-                </div>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                     <FormField
@@ -189,7 +182,7 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                         </FormItem>
                       )}
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
                       <FormField
                         control={form.control}
                         name="preferredDate"
@@ -271,30 +264,44 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" size="lg" className="w-full rounded-lg" disabled={form.formState.isSubmitting}>
-                      <Send className="mr-2 h-4 w-4" />
-                      Wyślij wiadomość
-                    </Button>
+                    <div className="flex flex-col gap-2 pt-2">
+                       <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
+                        <Send className="mr-2 h-4 w-4" />
+                        Wyślij wiadomość
+                      </Button>
+                      <Button asChild size="lg" variant="outline" className="w-full">
+                        <a href="tel:+48502993944">
+                          <Phone className="mr-2 h-4 w-4" />
+                          Zadzwoń: +48 502 993 944
+                        </a>
+                      </Button>
+                    </div>
                   </form>
                 </Form>
               </DialogContent>
             </Dialog>
           </div>
-          <div className="relative h-96 lg:h-full w-full rounded-lg overflow-hidden shadow-2xl border-4 border-white/10">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2433.996163351221!2d16.92214307711463!3d52.40828557201556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47045b33f31f1267%3A0x1a42354897f262b!2sPlac%20Wolno%C5%9Bci%206%2C%2061-738%20Pozna%C5%84!5e0!3m2!1sen!2spl!4v1722428807914!5m2!1sen!2spl"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen={true}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Mapa dojazdu - Plac Wolności 6, Poznań"
-              className="grayscale"
-            ></iframe>
+          <div className="relative h-96 lg:h-full w-full rounded-lg overflow-hidden shadow-2xl border-4 border-white/10 group">
+              <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
+              <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
+              <div className="relative bg-background rounded-lg shadow-lg h-full w-full overflow-hidden">
+                <iframe
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2433.996163351221!2d16.92214307711463!3d52.40828557201556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47045b33f31f1267%3A0x1a42354897f262b!2sPlac%20Wolno%C5%9Bci%206%2C%2061-738%20Pozna%C5%84!5e0!3m2!1sen!2spl!4v1722428807914!5m2!1sen!2spl"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  allowFullScreen={true}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title="Mapa dojazdu - Plac Wolności 6, Poznań"
+                  className="grayscale"
+                ></iframe>
+              </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
+
+    
