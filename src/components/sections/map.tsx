@@ -24,7 +24,7 @@ export function MapComponent() {
     return () => observer.disconnect();
   }, []);
 
-  const position = { lat: 52.4082855, lng: 16.9231 }; // Plac Wolności 6, Poznań
+  const position = { lat: 52.4082, lng: 16.9317 }; // Plac Wolności 6, Poznań
   const mapId = 'c23f27a6a427f300';
   const styles = mapStyles[currentTheme];
 
