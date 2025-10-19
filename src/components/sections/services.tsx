@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign, BrainCircuit, ShieldAlert, HeartCrack, Flame, Scale, Users2, LifeBuoy, TrendingUp, Group } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -7,12 +8,12 @@ const specializations = [
   { text: 'Leczenie depresji', icon: <BrainCircuit className="h-8 w-8 text-primary" /> },
   { text: 'Pomoc w trudnościach w relacjach', icon: <HeartHandshake className="h-8 w-8 text-primary" /> },
   { text: 'Zaburzenia lękowe i ataki paniki', icon: <ShieldAlert className="h-8 w-8 text-primary" /> },
-  { text: 'Zaburzenia osobowości (narcystyczne, borderline)', icon: <Users2 className="h-8 w-8 text-primary" /> },
+  { text: 'Zaburzenia osobowości', icon: <Users2 className="h-8 w-8 text-primary" /> },
   { text: 'Terapia traumy', icon: <HeartCrack className="h-8 w-8 text-primary" /> },
   { text: 'Stres i wypalenie zawodowe', icon: <Flame className="h-8 w-8 text-primary" /> },
-  { text: 'Terapia zaburzeń obsesyjno-kompulsywnych (OCD)', icon: <Scale className="h-8 w-8 text-primary" /> },
+  { text: 'Terapia OCD', icon: <Scale className="h-8 w-8 text-primary" /> },
   { text: 'Zaburzenia odżywiania', icon: <Scale className="h-8 w-8 text-primary" /> },
-  { text: 'Uzależnienia i zachowania kompulsywne', icon: <Flame className="h-8 w-8 text-primary" /> },
+  { text: 'Uzależnienia', icon: <Flame className="h-8 w-8 text-primary" /> },
   { text: 'Terapia DDA/DDD', icon: <Group className="h-8 w-8 text-primary" /> },
   { text: 'Wsparcie w kryzysach życiowych', icon: <LifeBuoy className="h-8 w-8 text-primary" /> },
   { text: 'Niskie poczucie własnej wartości', icon: <TrendingUp className="h-8 w-8 text-primary" /> },
@@ -67,16 +68,18 @@ export function ServicesSection() {
             </div>
         </div>
         
-        <div className="mt-20 max-w-4xl mx-auto">
-          <h3 className="text-3xl font-bold text-center text-foreground mb-8">Cennik</h3>
-          <div className="space-y-8 text-lg text-muted-foreground">
-              <div className="text-center">
-                <h4 className="flex items-center justify-center gap-3 text-xl font-semibold text-foreground mb-3">
-                  <DollarSign className="h-6 w-6 text-primary" />
-                  Koszt jednej konsultacji lub sesji psychoterapii: <span className="font-bold text-2xl ml-2">220 zł</span>.
-                </h4>
+        <div className="mt-24">
+          <div className="max-w-4xl mx-auto bg-card/50 backdrop-blur-sm rounded-xl shadow-lg p-8 sm:p-12 border border-border/20">
+            <h3 className="text-3xl font-bold text-center text-foreground mb-4">Cennik</h3>
+            <div className="text-center">
+              <div className="flex items-center justify-center gap-3 text-xl font-semibold text-foreground">
+                <DollarSign className="h-7 w-7 text-primary" />
+                <p className="m-0">
+                  Koszt jednej konsultacji lub sesji psychoterapii: <span className="font-bold text-2xl ml-2 whitespace-nowrap">220 zł</span>
+                </p>
               </div>
             </div>
+          </div>
         </div>
       </div>
     </section>
