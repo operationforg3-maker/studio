@@ -1,21 +1,21 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign } from 'lucide-react';
+import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign, BrainCircuit, ShieldAlert, HeartCrack, Flame, Scale, Users2, LifeBuoy, TrendingUp, Group } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
 const specializations = [
-  'Leczenie depresji',
-  'Pomoc w trudnościach w relacjach',
-  'Zaburzenia lękowe i ataki paniki',
-  'Zaburzenia osobowości (narcystyczne, borderline)',
-  'Terapia traumy',
-  'Stres i wypalenie zawodowe',
-  'Terapia zaburzeń obsesyjno – kompulsywnych (OCD)',
-  'Zaburzenia odżywiania',
-  'Uzależnienia od substancji psychoaktywnych oraz zachowania kompulsywne',
-  'Terapia osób pochodzących z domów dysfunkcjonalnych (DDA/DDD)',
-  'Wsparcie w kryzysowych doświadczeniach życiowych',
-  'Praca z niskim poczuciem wartości i poczuciem braku satysfakcji z życia'
+  { text: 'Leczenie depresji', icon: <BrainCircuit className="h-8 w-8 text-primary" /> },
+  { text: 'Pomoc w trudnościach w relacjach', icon: <HeartHandshake className="h-8 w-8 text-primary" /> },
+  { text: 'Zaburzenia lękowe i ataki paniki', icon: <ShieldAlert className="h-8 w-8 text-primary" /> },
+  { text: 'Zaburzenia osobowości (narcystyczne, borderline)', icon: <Users2 className="h-8 w-8 text-primary" /> },
+  { text: 'Terapia traumy', icon: <HeartCrack className="h-8 w-8 text-primary" /> },
+  { text: 'Stres i wypalenie zawodowe', icon: <Flame className="h-8 w-8 text-primary" /> },
+  { text: 'Terapia zaburzeń obsesyjno-kompulsywnych (OCD)', icon: <Scale className="h-8 w-8 text-primary" /> },
+  { text: 'Zaburzenia odżywiania', icon: <Scale className="h-8 w-8 text-primary" /> },
+  { text: 'Uzależnienia i zachowania kompulsywne', icon: <Flame className="h-8 w-8 text-primary" /> },
+  { text: 'Terapia DDA/DDD', icon: <Group className="h-8 w-8 text-primary" /> },
+  { text: 'Wsparcie w kryzysach życiowych', icon: <LifeBuoy className="h-8 w-8 text-primary" /> },
+  { text: 'Niskie poczucie własnej wartości', icon: <TrendingUp className="h-8 w-8 text-primary" /> },
 ];
 
 const targetGroups = [
@@ -60,8 +60,8 @@ export function ServicesSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 {specializations.map((item, index) => (
                     <Card key={index} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2 flex flex-col items-center justify-center p-6 rounded-lg text-center">
-                      <CheckCircle className="h-8 w-8 text-primary mb-4" />
-                      <p className="text-base font-medium text-foreground">{item}</p>
+                      {item.icon}
+                      <p className="text-base font-medium text-foreground mt-4">{item.text}</p>
                     </Card>
                 ))}
             </div>
@@ -70,10 +70,10 @@ export function ServicesSection() {
         <div className="mt-20 max-w-4xl mx-auto">
           <h3 className="text-3xl font-bold text-center text-foreground mb-8">Cennik</h3>
           <div className="space-y-8 text-lg text-muted-foreground">
-              <div>
+              <div className="text-center">
                 <h4 className="flex items-center justify-center gap-3 text-xl font-semibold text-foreground mb-3">
                   <DollarSign className="h-6 w-6 text-primary" />
-                  Koszt jednej konsultacji lub sesji psychoterapii wynosi 220 zł.
+                  Koszt jednej konsultacji lub sesji psychoterapii: <span className="font-bold text-2xl ml-2">220 zł</span>.
                 </h4>
               </div>
             </div>
