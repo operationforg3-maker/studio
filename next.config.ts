@@ -1,3 +1,4 @@
+
 import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
@@ -37,7 +38,7 @@ const nextConfig: NextConfig = {
     ],
   },
   env: {
-    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: 'AIzaSyAe1ROl0x2iPL5QEKJsX4abZyS6zao6Xjw',
+    NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: 'AIzaSyDN0KBu47cXDKRloDV1yiway5R_3jlYutI',
   },
 };
 
