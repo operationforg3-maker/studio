@@ -1,21 +1,35 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { User, Users, HeartHandshake, CheckCircle } from 'lucide-react';
+import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
-const services = [
+
+const specializations = [
+  'Leczenie depresji',
+  'Pomoc w trudnościach w relacjach',
+  'Zaburzenia lękowe i ataki paniki',
+  'Zaburzenia osobowości (narcystyczne, borderline)',
+  'Terapia traumy',
+  'Stres i wypalenie zawodowe',
+  'Terapia zaburzeń obsesyjno – kompulsywnych (OCD)',
+  'Zaburzenia odżywiania',
+  'Uzależnienia od substancji psychoaktywnych oraz zachowania kompulsywne',
+  'Terapia osób pochodzących z domów dysfunkcjonalnych (DDA/DDD)',
+  'Wsparcie w kryzysowych doświadczeniach życiowych',
+  'Praca z niskim poczuciem wartości i poczuciem braku satysfakcji z życia'
+];
+
+const targetGroups = [
   {
     icon: <User className="h-8 w-8 text-primary" />,
     title: 'Dorośli',
-    description: 'Psychoterapia indywidualna dla osób dorosłych, które doświadczają problemów relacyjnych, emocjonalnych, są w kryzysie lub pragną rozwoju osobistego.',
   },
   {
     icon: <Users className="h-8 w-8 text-primary" />,
-    title: 'Młodzież (od 15 r.ż.)',
-    description: 'Wsparcie psychoterapeutyczne dla nastolatków w okresie dorastania, pomagające w radzeniu sobie z wyzwaniami emocjonalnymi i społecznymi.',
+    title: 'Młodzi dorośli',
   },
   {
     icon: <HeartHandshake className="h-8 w-8 text-primary" />,
     title: 'Pary',
-    description: 'Terapia dla par, które chcą poprawić komunikację, rozwiązać konflikty i odbudować więź w związku.',
   },
 ];
 
@@ -27,22 +41,72 @@ export function ServicesSection() {
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground">
             Oferta
           </h2>
-          <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-3xl mx-auto">
-            Współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Ustalamy cele i zasady współpracy, a każdy kontrakt terapeutyczny jest indywidualnie dopasowany do Twoich potrzeb.
-          </p>
         </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <Card key={service.title} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2">
-              <CardHeader className="flex flex-col items-center text-center gap-4">
-                {service.icon}
-                <CardTitle className="text-xl font-semibold text-foreground">{service.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center text-muted-foreground">
-                <p>{service.description}</p>
-              </CardContent>
-            </Card>
-          ))}
+        
+        <div className="mt-12">
+            <h3 className="text-3xl font-bold text-center text-foreground mb-8">Komu pomagam?</h3>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+              {targetGroups.map((group) => (
+                <Card key={group.title} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2 flex flex-col items-center justify-center p-6">
+                  {group.icon}
+                  <CardTitle className="mt-4 text-xl font-semibold text-foreground">{group.title}</CardTitle>
+                </Card>
+              ))}
+            </div>
+        </div>
+
+        <div className="mt-20">
+            <h3 className="text-3xl font-bold text-center text-foreground mb-8">Specjalizacja</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-4 text-lg">
+                {specializations.map((item, index) => (
+                    <div key={index} className="flex items-start">
+                        <CheckCircle className="h-6 w-6 text-primary mr-3 mt-1 flex-shrink-0" />
+                        <span>{item}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+        
+        <div className="mt-20 max-w-4xl mx-auto">
+          <h3 className="text-3xl font-bold text-center text-foreground mb-8">Jak pracuję?</h3>
+           <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+              <AccordionTrigger>
+                <div className="flex items-center gap-3">
+                  <Info className="h-6 w-6 text-primary" />
+                  <span className="text-xl font-semibold">Podejście i metody pracy</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="text-lg text-muted-foreground pl-12">
+                W pracy terapeutycznej opieram się głównie na koncepcji psychodynamicznej oraz terapii opartej na mentalizacji (MBT – Mentalization Based Treatment). Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-2">
+              <AccordionTrigger>
+                <div className="flex items-center gap-3">
+                  <BookOpen className="h-6 w-6 text-primary" />
+                  <span className="text-xl font-semibold">Przebieg terapii</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="text-lg text-muted-foreground pl-12">
+                Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, oznacza to, że podczas konsultacji podaję dokładny czas trwania procesu psychoterapii. Prowadzę zarówno terapię krótkoterminową (ok. 20 sesji) oraz terapię długoterminową (ponad 40 sesji).
+              </AccordionContent>
+            </AccordionItem>
+            <AccordionItem value="item-3">
+              <AccordionTrigger>
+                <div className="flex items-center gap-3">
+                  <DollarSign className="h-6 w-6 text-primary" />
+                   <span className="text-xl font-semibold">Cennik</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="text-lg text-muted-foreground pl-12">
+                Koszt jednej konsultacji lub sesji psychoterapii wynosi 220 zł.
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+           <p className="text-center mt-8 text-lg text-muted-foreground">
+             Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów Polskiego Towarzystwa Psychologicznego (PTP).
+          </p>
         </div>
       </div>
     </section>
