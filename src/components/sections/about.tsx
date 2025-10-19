@@ -54,19 +54,6 @@ export function AboutSection() {
 
             <div className="space-y-4">
               <h3 className="text-2xl font-semibold text-foreground">Staże kliniczne i doświadczenie</h3>
-                <div className="relative w-full max-w-md aspect-video float-right ml-6 mb-4 group hidden md:block">
-                    <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
-                     <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
-                    <div className="relative bg-background rounded-lg p-2 shadow-lg h-full">
-                      <Image
-                        src="/pics/Gabinet.jpeg"
-                        alt="Gabinet psychoterapeutyczny"
-                        fill
-                        sizes="(max-width: 768px) 100vw, 40vw"
-                        className="object-cover rounded-md"
-                      />
-                    </div>
-                </div>
               <p className="mb-4">
                 Staż kliniczny odbyłam w Klinice Psychiatrii Dorosłych Uniwersytetu Medycznego w Poznaniu, Ośrodku dla osób uzależnionych w Nowym Dworku oraz w Wojewódzkim Ośrodku Terapii Uzależnień w Toruniu.
               </p>
