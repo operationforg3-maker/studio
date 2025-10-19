@@ -31,7 +31,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
             <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
               Aleksandra Gierczyk
             </h1>
-            <p className="mt-4 text-lg font-semibold text-primary sm:text-xl">
+            <p className="mt-4 text-xl font-semibold text-primary sm:text-2xl">
               psycholog, <br />
               psychoterapeutka, <br />
               specjalistka psychoterapii uzależnień
