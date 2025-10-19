@@ -19,10 +19,30 @@ export function AboutSection() {
           </div>
           <div id="about-content" className="text-lg leading-8 text-muted-foreground space-y-12">
             
-            <div className="space-y-4 text-center">
-                <p>W pracy terapeutycznej opieram się głównie na <strong>koncepcji psychodynamicznej</strong> oraz <strong>terapii opartej na mentalizacji</strong> (MBT – Mentalization Based Treatment). <br />Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.</p>
-                <p>Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, co oznacza, że podczas konsultacji podaję dokładny czas trwania procesu. <br />Prowadzę zarówno terapię <strong>krótkoterminową</strong> (ok. 20 sesji), jak i <strong>długoterminową</strong> (ponad 40 sesji).</p>
-                <p>Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów <strong>Polskiego Towarzystwa Psychologicznego</strong> (PTP).</p>
+            <div className="grid md:grid-cols-2 gap-8 items-center">
+              <div className="space-y-4 text-left">
+                  <p>W pracy terapeutycznej opieram się głównie na <strong>koncepcji psychodynamicznej</strong> oraz <strong>terapii opartej na mentalizacji</strong> (MBT – Mentalization Based Treatment).</p>
+                  <p>Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.</p>
+                  <p>Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, co oznacza, że podczas konsultacji podaję dokładny czas trwania procesu.</p>
+                  <p>Prowadzę zarówno terapię <strong>krótkoterminową</strong> (ok. 20 sesji), jak i <strong>długoterminową</strong> (ponad 40 sesji).</p>
+                  <p>Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów <strong>Polskiego Towarzystwa Psychologicznego</strong> (PTP).</p>
+              </div>
+               <div className="md:col-span-1">
+                 <div className="relative w-full aspect-[4/3] max-w-md mx-auto group">
+                    <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
+                     <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
+                    <div className="relative aspect-[4/3] bg-background rounded-lg p-2 shadow-lg">
+                      <Image
+                        src="/pics/Gabinet.jpeg"
+                        alt="Zdjęcie gabinetu terapeutycznego"
+                        fill
+                        sizes="(max-width: 640px) 80vw, (max-width: 768px) 50vw, 33vw"
+                        className="object-cover rounded-md"
+                        data-ai-hint="therapy office"
+                      />
+                    </div>
+                  </div>
+              </div>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 items-center">
