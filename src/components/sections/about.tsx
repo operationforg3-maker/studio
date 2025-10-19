@@ -27,17 +27,16 @@ export function AboutSection() {
                   <p>Prowadzę zarówno terapię <strong>krótkoterminową</strong> (ok. 20 sesji), jak i <strong>długoterminową</strong> (ponad 40 sesji).</p>
                   <p>Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów <strong>Polskiego Towarzystwa Psychologicznego</strong> (PTP).</p>
               </div>
-               <div className="md:col-span-1">
-                 <div className="relative w-full aspect-[4/3] max-w-md mx-auto group">
-                    <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
-                     <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
-                    <div className="relative aspect-[4/3] bg-background rounded-lg p-2 shadow-lg">
+               <div className="flex justify-center">
+                 <div className="relative w-64 h-64 md:w-80 md:h-80 group">
+                    <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                     <div className="relative w-full h-full bg-background rounded-full p-2 shadow-lg">
                       <Image
                         src="/pics/Gabinet.jpeg"
                         alt="Zdjęcie gabinetu terapeutycznego"
                         fill
-                        sizes="(max-width: 640px) 80vw, (max-width: 768px) 50vw, 33vw"
-                        className="object-cover rounded-md"
+                        sizes="(max-width: 768px) 60vw, 33vw"
+                        className="object-cover rounded-full"
                         data-ai-hint="therapy office"
                       />
                     </div>
@@ -46,17 +45,16 @@ export function AboutSection() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div className="md:col-span-1">
-                 <div className="relative w-full aspect-[4/5] max-w-xs mx-auto group">
-                    <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
-                     <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
-                    <div className="relative aspect-[4/5] bg-background rounded-lg p-2 shadow-lg">
+              <div className="flex justify-center">
+                 <div className="relative w-64 h-64 md:w-80 md:h-80 group">
+                    <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                     <div className="relative w-full h-full bg-background rounded-full p-2 shadow-lg">
                       <Image
                         src="/pics/a_gierczyk_kolor_hero.jpg"
                         alt="Aleksandra Gierczyk - portret"
                         fill
-                        sizes="(max-width: 640px) 80vw, (max-width: 768px) 50vw, 33vw"
-                        className="object-cover object-top rounded-md"
+                        sizes="(max-width: 768px) 60vw, 33vw"
+                        className="object-cover object-top rounded-full"
                       />
                     </div>
                   </div>
