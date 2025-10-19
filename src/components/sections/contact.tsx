@@ -116,10 +116,15 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
               <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
                 <DialogHeader>
                   <DialogTitle>Umów Konsultację</DialogTitle>
-                  <DialogDescription>
-                    Wypełnij poniższy formularz, aby umówić się na konsultację. Skontaktuję się z Tobą, aby potwierdzić termin.
-                  </DialogDescription>
                 </DialogHeader>
+                <div className="text-center py-2">
+                  <p className="text-sm text-muted-foreground">
+                    Preferujesz kontakt telefoniczny? Zadzwoń:
+                  </p>
+                  <a href="tel:+48502993944" className="text-lg font-semibold text-primary hover:underline">
+                    +48 502 993 944
+                  </a>
+                </div>
                 <Form {...form}>
                   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
                     <FormField
@@ -185,7 +190,7 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                         </FormItem>
                       )}
                     />
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                       <FormField
                         control={form.control}
                         name="preferredDate"
