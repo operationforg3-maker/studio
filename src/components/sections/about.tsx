@@ -10,16 +10,19 @@ export function AboutSection() {
           </h2>
           <div className="clearfix text-lg leading-8 text-muted-foreground space-y-8">
             
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-3 gap-8 items-center">
               <div className="md:col-span-1">
-                 <div className="relative aspect-[4/5] w-full max-w-xs sm:w-full rounded-lg overflow-hidden shadow-2xl mx-auto">
-                    <Image
-                      src="/pics/a_gierczyk_kolor_hero.jpg"
-                      alt="Aleksandra Gierczyk - portret"
-                      fill
-                      sizes="(max-width: 640px) 80vw, (max-width: 768px) 50vw, 33vw"
-                      className="object-cover object-top"
-                    />
+                 <div className="relative w-full aspect-[4/5] max-w-xs mx-auto group">
+                    <div className="absolute -inset-2.5 bg-gradient-to-br from-secondary to-primary opacity-75 blur rounded-lg group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                    <div className="relative aspect-[4/5] bg-background rounded-lg p-2 shadow-lg">
+                      <Image
+                        src="/pics/a_gierczyk_kolor_hero.jpg"
+                        alt="Aleksandra Gierczyk - portret"
+                        fill
+                        sizes="(max-width: 640px) 80vw, (max-width: 768px) 50vw, 33vw"
+                        className="object-cover object-top rounded-md"
+                      />
+                    </div>
                   </div>
               </div>
               <div className="md:col-span-2">
@@ -35,14 +38,18 @@ export function AboutSection() {
 
             <div>
               <h3 className="text-2xl font-semibold text-foreground mt-12 mb-4">Staże kliniczne i doświadczenie</h3>
-                <div className="relative aspect-video w-full max-w-md rounded-lg overflow-hidden shadow-2xl float-right ml-6 mb-4">
-                  <Image
-                    src="/pics/Gabinet.jpeg"
-                    alt="Gabinet psychoterapeutyczny"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    className="object-cover"
-                  />
+                <div className="relative w-full max-w-md aspect-video float-right ml-6 mb-4 group hidden md:block">
+                    <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
+                     <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>
+                    <div className="relative bg-background rounded-lg p-2 shadow-lg h-full">
+                      <Image
+                        src="/pics/Gabinet.jpeg"
+                        alt="Gabinet psychoterapeutyczny"
+                        fill
+                        sizes="(max-width: 768px) 100vw, 40vw"
+                        className="object-cover rounded-md"
+                      />
+                    </div>
                 </div>
               <p className="mb-4">
                 Staż kliniczny odbyłam w Klinice Psychiatrii Dorosłych Uniwersytetu Medycznego w Poznaniu, Ośrodku dla osób uzależnionych w Nowym Dworku, oraz w Wojewódzkim Ośrodku Terapii Uzależnień w Toruniu.

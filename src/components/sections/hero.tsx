@@ -15,34 +15,36 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
       id="home"
       className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground overflow-hidden"
     >
-      <div className="relative container px-4">
-        <div className="grid md:grid-cols-2 gap-2 items-center">
+      <div className="relative container mx-auto px-4 z-10">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
           <div className="relative flex justify-center md:justify-end order-1 md:order-1">
-             <div className="relative w-64 h-64 md:w-80 md:h-80 group">
-                <Image
-                    src="/pics/a_gierczyk_kolor_hero.jpg"
-                    alt="Aleksandra Gierczyk - portret"
-                    fill
-                    className="object-cover rounded-full shadow-2xl"
-                    sizes="(max-width: 768px) 60vw, 30vw"
-                />
-                <div className="absolute inset-0 rounded-full border-8 border-primary/80 transform group-hover:scale-105 transition-transform duration-300"></div>
+             <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 group">
+                <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
+                <div className="relative w-full h-full bg-background rounded-full p-2 shadow-lg">
+                  <Image
+                      src="/pics/a_gierczyk_kolor_hero.jpg"
+                      alt="Aleksandra Gierczyk - portret"
+                      fill
+                      className="object-cover rounded-full"
+                      sizes="(max-width: 768px) 60vw, 33vw"
+                  />
+                </div>
              </div>
           </div>
           <div className="text-center md:text-left order-2 md:order-2">
-            <h1 className="text-5xl lg:text-6xl font-headline tracking-tight text-foreground">
-              <span className="block text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-widest uppercase">Aleksandra</span>
-              <span className="block font-black">Gierczyk</span>
+            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
+              <span className="block text-3xl sm:text-4xl lg:text-5xl font-light tracking-[0.2em] uppercase">Aleksandra</span>
+              <span className="block font-black text-5xl sm:text-6xl lg:text-7xl">Gierczyk</span>
             </h1>
-            <p className="mt-2 text-xl font-semibold text-primary sm:text-2xl">
-              psycholog, <br />
-              psychoterapeutka, <br />
-              specjalistka psychoterapii uzależnień
-            </p>
-            <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
-                Prowadzę prywatną praktykę w centrum Poznania oraz online.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-4">
+            <div className="mt-4 space-y-2">
+              <p className="text-xl font-semibold text-primary sm:text-2xl">
+                psycholog, psychoterapeutka, <br />specjalistka psychoterapii uzależnień
+              </p>
+              <p className="text-lg leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
+                  Prowadzę prywatną praktykę w centrum Poznania oraz online.
+              </p>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
                 <Button size="lg" onClick={onContactOpen} className="rounded-lg">
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
