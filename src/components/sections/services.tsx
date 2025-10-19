@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign, BrainCircuit, ShieldAlert, HeartCrack, Flame, Scale, Users2, LifeBuoy, TrendingUp, Group, ArrowDown, Repeat, UtensilsCrossed } from 'lucide-react';
+import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign, BrainCircuit, ShieldAlert, HeartCrack, Flame, Scale, Users2, LifeBuoy, TrendingUp, Group, ArrowDown, Repeat, Sandwich } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
@@ -12,7 +12,7 @@ const specializations = [
   { text: 'Terapia traumy', icon: <HeartCrack className="h-8 w-8 text-primary" /> },
   { text: 'Stres i wypalenie zawodowe', icon: <Flame className="h-8 w-8 text-primary" /> },
   { text: 'Terapia OCD', icon: <Repeat className="h-8 w-8 text-primary" /> },
-  { text: 'Zaburzenia odżywiania', icon: <UtensilsCrossed className="h-8 w-8 text-primary" /> },
+  { text: 'Zaburzenia odżywiania', icon: <Sandwich className="h-8 w-8 text-primary" /> },
   { text: 'Uzależnienia', icon: <Flame className="h-8 w-8 text-primary" /> },
   { text: 'Terapia DDA/DDD', icon: <Group className="h-8 w-8 text-primary" /> },
   { text: 'Wsparcie w kryzysach życiowych', icon: <LifeBuoy className="h-8 w-8 text-primary" /> },
