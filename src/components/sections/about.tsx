@@ -1,17 +1,23 @@
 
 import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
-import { Info, BookOpen, DollarSign } from 'lucide-react';
+import { Info, BookOpen, DollarSign, ArrowDown } from 'lucide-react';
 
 export function AboutSection() {
   return (
-    <section id="about" className="relative w-full py-16 sm:py-24 overflow-hidden">
+    <section id="about" className="relative w-full pt-0 pb-16 sm:pb-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground text-center mb-12">
+          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground text-center mb-4">
             O mnie
           </h2>
-          <div className="text-lg leading-8 text-muted-foreground space-y-12">
+          <div className="text-center mb-12">
+             <a href="#about-content" className="inline-block animate-bounce">
+                <ArrowDown className="h-8 w-8 text-primary" />
+                <span className="sr-only">Przewiń w dół</span>
+              </a>
+          </div>
+          <div id="about-content" className="text-lg leading-8 text-muted-foreground space-y-12">
             
             <div className="space-y-4 text-center">
                 <p>W pracy terapeutycznej opieram się głównie na <strong>koncepcji psychodynamicznej</strong> oraz <strong>terapii opartej na mentalizacji</strong> (MBT – Mentalization Based Treatment). <br />Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.</p>
