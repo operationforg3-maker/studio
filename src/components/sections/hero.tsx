@@ -40,7 +40,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                 Kontakt: 502 993 944
             </p>
             <div className="mt-8 flex items-center justify-center md:justify-start">
-                <Button size="lg" onClick={onContactOpen} className="rounded-full">
+                <Button size="lg" onClick={onContactOpen} className="rounded-lg">
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
             </div>
