@@ -72,10 +72,9 @@ export function ServicesSection() {
           <div className="max-w-4xl mx-auto rounded-xl p-8 sm:p-12">
             <h3 className="text-3xl font-bold text-center text-foreground mb-4">Cennik</h3>
             <div className="text-center">
-              <div className="flex items-center justify-center gap-3 text-xl font-semibold text-foreground">
-                <DollarSign className="h-7 w-7 text-primary" />
+              <div className="flex items-center justify-center gap-3 text-xl font-semibold text-muted-foreground">
                 <p className="m-0">
-                  Koszt jednej konsultacji lub sesji psychoterapii: <span className="font-bold text-2xl ml-2 whitespace-nowrap">220 zł</span>
+                  Koszt jednej konsultacji lub sesji psychoterapii: <span className="font-bold text-2xl ml-2 whitespace-nowrap text-foreground/80">220 zł</span>
                 </p>
               </div>
             </div>
