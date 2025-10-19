@@ -11,11 +11,11 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
   return (
     <section
       id="home"
-      className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground"
+      className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground overflow-hidden"
     >
       <div className="relative container px-4">
         <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="flex justify-center md:justify-end">
+          <div className="relative flex justify-center md:justify-end order-1 md:order-2">
              <div className="relative w-64 h-64 md:w-80 md:h-80">
                 <Image
                     src="/pics/a_gierczyk_kolor_hero.jpg"
@@ -26,7 +26,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                 <div className="absolute inset-0 rounded-full border-8 border-primary/80 transform group-hover:scale-105 transition-transform duration-300"></div>
              </div>
           </div>
-          <div className="text-center md:text-left">
+          <div className="text-center md:text-left order-2 md:order-1">
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl font-headline">
               Aleksandra Gierczyk
             </h1>
@@ -40,7 +40,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                 Kontakt: 502 993 944
             </p>
             <div className="mt-8 flex items-center justify-center md:justify-start">
-                <Button size="lg" onClick={onContactOpen}>
+                <Button size="lg" onClick={onContactOpen} className="rounded-full">
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
             </div>

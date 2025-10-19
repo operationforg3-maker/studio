@@ -108,7 +108,7 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
 
             <Dialog open={isOpen} onOpenChange={onOpenChange}>
               <DialogTrigger asChild>
-                <Button size="lg" className="mt-10">
+                <Button size="lg" className="mt-10 rounded-full">
                   <Send className="mr-2 h-4 w-4" />
                   Umów Konsultację
                 </Button>
@@ -267,7 +267,7 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                         </FormItem>
                       )}
                     />
-                    <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
+                    <Button type="submit" size="lg" className="w-full rounded-full" disabled={form.formState.isSubmitting}>
                       <Send className="mr-2 h-4 w-4" />
                       Wyślij wiadomość
                     </Button>
