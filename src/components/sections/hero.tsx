@@ -30,7 +30,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                 </div>
              </div>
           </div>
-          <div className="text-center md:text-left order-2 md:order-2">
+          <div className="text-center md:text-left order-2 md:order-2 md:pl-8">
             <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
               <span className="block text-3xl sm:text-4xl lg:text-5xl font-light tracking-[0.2em] uppercase">Aleksandra</span>
               <span className="block font-black text-5xl sm:text-6xl lg:text-7xl">Gierczyk</span>
