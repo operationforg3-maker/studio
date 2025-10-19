@@ -1,4 +1,6 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Phone } from 'lucide-react';
 import Image from 'next/image';
@@ -41,11 +43,11 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                 Prowadzę prywatną praktykę w centrum Poznania oraz online.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-4">
-                <Button size="lg" onClick={onContactOpen} className="rounded-full">
+                <Button size="lg" onClick={onContactOpen} className="rounded-lg">
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
                 <a href="tel:+48502993944">
-                  <Button size="lg" variant="outline" className="rounded-full">
+                  <Button size="lg" variant="outline" className="rounded-lg">
                       <Phone className="mr-2 h-5 w-5" /> 502 993 944
                   </Button>
                 </a>
