@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Info, BookOpen, DollarSign } from 'lucide-react';
 
 export function AboutSection() {
   return (
@@ -8,7 +10,7 @@ export function AboutSection() {
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground text-center mb-12">
             O mnie
           </h2>
-          <div className="clearfix text-lg leading-8 text-muted-foreground space-y-8">
+          <div className="text-lg leading-8 text-muted-foreground space-y-12">
             
             <div className="grid md:grid-cols-3 gap-8 items-center">
               <div className="md:col-span-1">
@@ -25,8 +27,8 @@ export function AboutSection() {
                     </div>
                   </div>
               </div>
-              <div className="md:col-span-2">
-                <h3 className="text-2xl font-semibold text-foreground mb-4">Wykształcenie</h3>
+              <div className="md:col-span-2 space-y-4">
+                <h3 className="text-2xl font-semibold text-foreground">Wykształcenie</h3>
                 <ul className="list-disc pl-5 space-y-2">
                   <li>Ukończyłam studia magisterskie – psychologię na Uniwersytecie im. Adama Mickiewicza w Poznaniu (specjalność: psychoterapia zaburzeń psychicznych, psychologia zdrowia i choroby).</li>
                   <li>Jestem absolwentką 4-letniego Studium Psychoterapii oraz 2-letniej Szkoły Psychoterapii Grupowej w Laboratorium Psychoedukacji w Warszawie (ośrodek szkolący, rekomendowany przez Sekcję Psychoterapii Polskiego Towarzystwa Psychologicznego oraz atestowany przez Sekcję Naukową Psychoterapii Polskiego Towarzystwa Psychiatrycznego).</li>
@@ -36,8 +38,8 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div>
-              <h3 className="text-2xl font-semibold text-foreground mt-12 mb-4">Staże kliniczne i doświadczenie</h3>
+            <div className="space-y-4">
+              <h3 className="text-2xl font-semibold text-foreground">Staże kliniczne i doświadczenie</h3>
                 <div className="relative w-full max-w-md aspect-video float-right ml-6 mb-4 group hidden md:block">
                     <div className="absolute -inset-2 bg-card/80 backdrop-blur-sm rounded-lg transform rotate-3 group-hover:rotate-0 transition-transform duration-300"></div>
                      <div className="absolute -inset-1 bg-card/80 backdrop-blur-sm rounded-lg transform -rotate-2 group-hover:rotate-0 transition-transform duration-300"></div>

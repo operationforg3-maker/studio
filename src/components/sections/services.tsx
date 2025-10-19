@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -45,7 +44,7 @@ export function ServicesSection() {
         </div>
         
         <div className="mt-12">
-            <h3 className="text-3xl font-bold text-center text-foreground mb-8">Komu pomagam?</h3>
+            <h3 className="text-3xl font-bold text-center text-foreground mb-8">Komu pomagam?</h3 >
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {targetGroups.map((group) => (
                 <Card key={group.title} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2 flex flex-col items-center justify-center p-6 rounded-lg">
@@ -70,41 +69,29 @@ export function ServicesSection() {
         
         <div className="mt-20 max-w-4xl mx-auto">
           <h3 className="text-3xl font-bold text-center text-foreground mb-8">Jak pracuję?</h3>
-           <Accordion type="single" collapsible className="w-full">
-            <AccordionItem value="item-1">
-              <AccordionTrigger>
-                <div className="flex items-center gap-3">
+           <div className="space-y-8 text-lg text-muted-foreground">
+              <div>
+                <h4 className="flex items-center gap-3 text-xl font-semibold text-foreground mb-3">
                   <Info className="h-6 w-6 text-primary" />
-                  <span className="text-xl font-semibold">Podejście i metody pracy</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="text-lg text-muted-foreground pl-12">
-                W pracy terapeutycznej opieram się głównie na koncepcji psychodynamicznej oraz terapii opartej na mentalizacji (MBT – Mentalization Based Treatment). Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-2">
-              <AccordionTrigger>
-                <div className="flex items-center gap-3">
+                  Podejście i metody pracy
+                </h4>
+                <p>W pracy terapeutycznej opieram się głównie na koncepcji psychodynamicznej oraz terapii opartej na mentalizacji (MBT – Mentalization Based Treatment). Dbam o poczucie bezpieczeństwa podczas sesji, nie jestem milczącą terapeutką. Integruję różne metody pracy i dostosowuję je do konkretnej osoby.</p>
+              </div>
+              <div>
+                <h4 className="flex items-center gap-3 text-xl font-semibold text-foreground mb-3">
                   <BookOpen className="h-6 w-6 text-primary" />
-                  <span className="text-xl font-semibold">Przebieg terapii</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="text-lg text-muted-foreground pl-12">
-                Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, oznacza to, że podczas konsultacji podaję dokładny czas trwania procesu psychoterapii. Prowadzę zarówno terapię krótkoterminową (ok. 20 sesji) oraz terapię długoterminową (ponad 40 sesji).
-              </AccordionContent>
-            </AccordionItem>
-            <AccordionItem value="item-3">
-              <AccordionTrigger>
-                <div className="flex items-center gap-3">
+                  Przebieg terapii
+                </h4>
+                <p>Nasza współpraca rozpoczyna się od konsultacji, na której omawiamy przyczyny zgłoszenia oraz trudności, jakich doświadczasz. Prowadzę psychoterapię ograniczoną w czasie, oznacza to, że podczas konsultacji podaję dokładny czas trwania procesu psychoterapii. Prowadzę zarówno terapię krótkoterminową (ok. 20 sesji) oraz terapię długoterminową (ponad 40 sesji).</p>
+              </div>
+              <div>
+                <h4 className="flex items-center gap-3 text-xl font-semibold text-foreground mb-3">
                   <DollarSign className="h-6 w-6 text-primary" />
-                   <span className="text-xl font-semibold">Cennik</span>
-                </div>
-              </AccordionTrigger>
-              <AccordionContent className="text-lg text-muted-foreground pl-12">
-                Koszt jednej konsultacji lub sesji psychoterapii wynosi 220 zł.
-              </AccordionContent>
-            </AccordionItem>
-          </Accordion>
+                  Cennik
+                </h4>
+                <p>Koszt jednej konsultacji lub sesji psychoterapii wynosi 220 zł.</p>
+              </div>
+            </div>
            <p className="text-center mt-8 text-lg text-muted-foreground">
              Dbając o wysokie standardy świadczonych usług, stale się rozwijam i regularnie uczęszczam na superwizje u certyfikowanych superwizorów Polskiego Towarzystwa Psychologicznego (PTP).
           </p>
