@@ -14,7 +14,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
       className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground overflow-hidden"
     >
       <div className="relative container px-4">
-        <div className="grid md:grid-cols-2 gap-2 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
           <div className="relative flex justify-center md:justify-end order-1 md:order-1">
              <div className="relative w-64 h-64 md:w-80 md:h-80 group">
                 <Image
@@ -28,8 +28,9 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
              </div>
           </div>
           <div className="text-center md:text-left order-2 md:order-2">
-            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
-              Aleksandra Gierczyk
+            <h1 className="text-5xl lg:text-6xl font-headline tracking-tight text-foreground">
+              <span className="block text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-wider uppercase">Aleksandra</span>
+              <span className="block font-extrabold">Gierczyk</span>
             </h1>
             <p className="mt-4 text-xl font-semibold text-primary sm:text-2xl">
               psycholog, <br />
@@ -40,11 +41,11 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                 Prowadzę prywatną praktykę w centrum Poznania oraz online.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
-                <Button size="lg" onClick={onContactOpen}>
+                <Button size="lg" onClick={onContactOpen} className="rounded-full">
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
                 <a href="tel:+48502993944">
-                  <Button size="lg" variant="outline">
+                  <Button size="lg" variant="outline" className="rounded-full">
                       <Phone className="mr-2 h-5 w-5" /> 502 993 944
                   </Button>
                 </a>
