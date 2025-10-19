@@ -3,12 +3,15 @@
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Phone } from 'lucide-react';
 import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 interface HeroSectionProps {
   onContactOpen: () => void;
 }
 
 export function HeroSection({ onContactOpen }: HeroSectionProps) {
+  const heroImage = PlaceHolderImages.find(p => p.id === 'aleksandra-portrait');
+
   return (
     <section
       id="home"
@@ -20,13 +23,14 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
              <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 group">
                 <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
                 <div className="relative w-full h-full bg-background rounded-full p-2 shadow-lg">
-                  <Image
-                      src="/pics/a_gierczyk_kolor_hero.jpg"
-                      alt="Aleksandra Gierczyk - portret"
+                  {heroImage && <Image
+                      src={heroImage.imageUrl}
+                      alt={heroImage.description}
                       fill
                       className="object-cover object-top rounded-full"
                       sizes="(max-width: 768px) 60vw, 33vw"
-                  />
+                      data-ai-hint={heroImage.imageHint}
+                  />}
                 </div>
              </div>
           </div>

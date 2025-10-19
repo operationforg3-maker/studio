@@ -2,8 +2,12 @@
 import Image from 'next/image';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Info, BookOpen, DollarSign, ArrowDown } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export function AboutSection() {
+  const officeImage = PlaceHolderImages.find(p => p.id === 'gabinet-photo');
+  const portraitImage = PlaceHolderImages.find(p => p.id === 'aleksandra-portrait');
+
   return (
     <section id="about" className="relative w-full pt-0 pb-16 sm:pb-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
@@ -31,14 +35,14 @@ export function AboutSection() {
                  <div className="relative w-64 h-64 md:w-80 md:h-80 group">
                     <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
                      <div className="relative w-full h-full bg-background rounded-full p-2 shadow-lg">
-                      <Image
-                        src="/pics/Gabinet.jpeg"
-                        alt="Zdjęcie gabinetu terapeutycznego"
+                      {officeImage && <Image
+                        src={officeImage.imageUrl}
+                        alt={officeImage.description}
                         fill
                         sizes="(max-width: 768px) 60vw, 33vw"
                         className="object-cover rounded-full"
-                        data-ai-hint="therapy office"
-                      />
+                        data-ai-hint={officeImage.imageHint}
+                      />}
                     </div>
                   </div>
               </div>
@@ -49,13 +53,14 @@ export function AboutSection() {
                  <div className="relative w-64 h-64 md:w-80 md:h-80 group">
                     <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
                      <div className="relative w-full h-full bg-background rounded-full p-2 shadow-lg">
-                      <Image
-                        src="/pics/a_gierczyk_kolor_hero.jpg"
-                        alt="Aleksandra Gierczyk - portret"
+                      {portraitImage && <Image
+                        src={portraitImage.imageUrl}
+                        alt={portraitImage.description}
                         fill
                         sizes="(max-width: 768px) 60vw, 33vw"
                         className="object-cover object-top rounded-full"
-                      />
+                        data-ai-hint={portraitImage.imageHint}
+                      />}
                     </div>
                   </div>
               </div>
