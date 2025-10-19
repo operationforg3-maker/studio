@@ -45,7 +45,7 @@ export function AboutSection() {
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div className="flex justify-center">
+              <div className="flex justify-center order-last md:order-first">
                  <div className="relative w-64 h-64 md:w-80 md:h-80 group">
                     <div className="absolute -inset-2.5 bg-gradient-to-br from-primary to-secondary opacity-75 blur rounded-full group-hover:opacity-100 transition duration-1000 group-hover:duration-200 animate-tilt"></div>
                      <div className="relative w-full h-full bg-background rounded-full p-2 shadow-lg">
