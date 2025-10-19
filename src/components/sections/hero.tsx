@@ -1,6 +1,6 @@
 
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import Image from 'next/image';
 
 interface HeroSectionProps {
@@ -39,13 +39,15 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
             <p className="mt-6 text-md leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
                 Prowadzę prywatną praktykę w centrum Poznania oraz online.
             </p>
-             <p className="mt-2 text-md font-bold text-foreground max-w-lg mx-auto md:mx-0">
-                Kontakt: 502 993 944
-            </p>
-            <div className="mt-8 flex items-center justify-center md:justify-start">
+            <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
                 <Button size="lg" onClick={onContactOpen}>
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
+                <a href="tel:+48502993944">
+                  <Button size="lg" variant="outline">
+                      <Phone className="mr-2 h-5 w-5" /> 502 993 944
+                  </Button>
+                </a>
             </div>
           </div>
         </div>
