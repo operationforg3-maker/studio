@@ -14,8 +14,8 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
       className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground overflow-hidden"
     >
       <div className="relative container px-4">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="relative flex justify-center md:justify-start order-1 md:order-1">
+        <div className="grid md:grid-cols-2 gap-2 items-center">
+          <div className="relative flex justify-center md:justify-end order-1 md:order-1">
              <div className="relative w-64 h-64 md:w-80 md:h-80 group">
                 <Image
                     src="/pics/a_gierczyk_kolor_hero.jpg"
