@@ -36,7 +36,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
               psychoterapeutka, <br />
               specjalistka psychoterapii uzależnień
             </p>
-            <p className="mt-6 text-md leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
                 Prowadzę prywatną praktykę w centrum Poznania oraz online.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center md:justify-start gap-4">
