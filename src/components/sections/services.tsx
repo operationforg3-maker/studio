@@ -1,6 +1,6 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign, BrainCircuit, ShieldAlert, HeartCrack, Flame, Scale, Users2, LifeBuoy, TrendingUp, Group } from 'lucide-react';
+import { User, Users, HeartHandshake, CheckCircle, Info, BookOpen, DollarSign, BrainCircuit, ShieldAlert, HeartCrack, Flame, Scale, Users2, LifeBuoy, TrendingUp, Group, ArrowDown } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 
@@ -36,15 +36,19 @@ const targetGroups = [
 
 export function ServicesSection() {
   return (
-    <section id="services" className="relative w-full py-16 sm:py-24 overflow-hidden">
+    <section id="services" className="relative w-full pt-0 pb-16 sm:pb-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center">
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground">
+        <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground text-center mb-4">
             Oferta
-          </h2>
+        </h2>
+        <div className="text-center mb-12">
+            <a href="#services-content" className="inline-block animate-bounce">
+              <ArrowDown className="h-8 w-8 text-primary" />
+              <span className="sr-only">Przewiń w dół</span>
+            </a>
         </div>
         
-        <div className="mt-12">
+        <div id="services-content" className="mt-12">
             <h3 className="text-3xl font-bold text-center text-foreground mb-8">Komu pomagam?</h3 >
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {targetGroups.map((group) => (
@@ -69,7 +73,7 @@ export function ServicesSection() {
         </div>
         
         <div className="mt-24">
-          <div className="max-w-4xl mx-auto rounded-xl p-8 sm:p-12">
+           <div className="max-w-4xl mx-auto rounded-xl p-8 sm:p-12">
             <h3 className="text-3xl font-bold text-center text-foreground mb-4">Cennik</h3>
             <div className="text-center">
               <div className="flex items-center justify-center gap-3 text-xl font-semibold text-muted-foreground">
