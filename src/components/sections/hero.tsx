@@ -15,23 +15,26 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
     >
       <div className="relative container px-4">
         <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div className="relative flex justify-center md:justify-end order-1 md:order-2">
-             <div className="relative w-64 h-64 md:w-80 md:h-80">
+          <div className="relative flex justify-center md:justify-start order-1 md:order-1">
+             <div className="relative w-64 h-64 md:w-80 md:h-80 group">
                 <Image
                     src="/pics/a_gierczyk_kolor_hero.jpg"
                     alt="Aleksandra Gierczyk - portret"
                     fill
-                    className="object-cover rounded-full"
+                    className="object-cover rounded-full shadow-2xl"
+                    sizes="(max-width: 768px) 60vw, 30vw"
                 />
                 <div className="absolute inset-0 rounded-full border-8 border-primary/80 transform group-hover:scale-105 transition-transform duration-300"></div>
              </div>
           </div>
-          <div className="text-center md:text-left order-2 md:order-1">
-            <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl font-headline">
+          <div className="text-center md:text-left order-2 md:order-2">
+            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl font-headline">
               Aleksandra Gierczyk
             </h1>
-            <p className="mt-2 text-lg font-semibold text-primary">
-              psycholog, psychoterapeutka, specjalistka psychoterapii uzależnień
+            <p className="mt-4 text-lg font-semibold text-primary sm:text-xl">
+              psycholog, <br />
+              psychoterapeutka, <br />
+              specjalistka psychoterapii uzależnień
             </p>
             <p className="mt-6 text-md leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
                 Prowadzę prywatną praktykę w centrum Poznania oraz online.
@@ -40,7 +43,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                 Kontakt: 502 993 944
             </p>
             <div className="mt-8 flex items-center justify-center md:justify-start">
-                <Button size="lg" onClick={onContactOpen} className="rounded-lg">
+                <Button size="lg" onClick={onContactOpen}>
                     Umów konsultację <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
             </div>
