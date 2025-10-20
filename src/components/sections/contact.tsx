@@ -36,6 +36,8 @@ import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { MapComponent } from './map';
+import { sendMessage } from '@/ai/flows/send-message-flow';
+import { useState } from 'react';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Imię i nazwisko musi mieć co najmniej 2 znaki.' }),
@@ -54,6 +56,7 @@ interface ContactSectionProps {
 
 export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -65,14 +68,31 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: 'Wiadomość Wysłana!',
-      description: 'Dziękuję za kontakt. Odpowiem najszybciej jak to możliwe.',
-    });
-    form.reset();
-    onOpenChange(false);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      const response = await sendMessage({
+        ...values,
+        preferredDate: format(values.preferredDate, 'PPP'),
+      });
+      console.log('Flow response:', response);
+
+      toast({
+        title: 'Wiadomość Wysłana!',
+        description: 'Dziękuję za kontakt. Odpowiem najszybciej jak to możliwe.',
+      });
+      form.reset();
+      onOpenChange(false);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Błąd!',
+        description: 'Nie udało się wysłać wiadomości. Proszę spróbować ponownie.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -266,9 +286,9 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                       )}
                     />
                     <div className="flex flex-col gap-2 pt-2">
-                       <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
+                       <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                         <Send className="mr-2 h-4 w-4" />
-                        Wyślij wiadomość
+                        {isSubmitting ? 'Wysyłanie...' : 'Wyślij wiadomość'}
                       </Button>
                       <Button asChild size="lg" variant="outline" className="w-full">
                         <a href="tel:+48502993944">
