@@ -132,7 +132,7 @@ export function AnimatedShapes() {
   }, []);
 
   return (
-    <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background" onClick={randomizeShapes}>
+    <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-background" onClick={randomizeShapes}>
       {shapes.map(shape => (
         <div key={shape.id} style={shape.style} />
       ))}

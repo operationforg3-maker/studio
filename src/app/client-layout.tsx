@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -108,7 +109,7 @@ export default function ClientLayout({
         </div>
 
 
-        <div className="relative min-h-screen">
+        <div className="relative min-h-screen z-10">
           <div
             className={`relative min-h-screen transition-all duration-500 ease-in-out transform-gpu ${isMenuOpen ? 'scale-90 -translate-x-full rounded-2xl overflow-hidden md:-translate-x-[40%]' : 'scale-100 translate-x-0'}`}>
             <Header onMenuOpen={handleMenuOpen} isMenuOpen={isMenuOpen} />
