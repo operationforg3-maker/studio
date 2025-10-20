@@ -15,9 +15,11 @@ export function Loader({ isLoading }: LoaderProps) {
         isLoading ? 'opacity-100' : 'opacity-0 pointer-events-none'
       )}
     >
-      <div className="relative flex h-24 w-24">
-        <div className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/75 opacity-75"></div>
-        <div className="relative inline-flex h-24 w-24 rounded-full bg-primary/90"></div>
+      <div className="relative h-24 w-24">
+        <div className="absolute inset-0 animate-pulse-colors rounded-full [animation-delay:-0.3s]"></div>
+        <div className="absolute inset-0 animate-pulse-colors rounded-full [animation-delay:-0.2s]"></div>
+        <div className="absolute inset-0 animate-pulse-colors rounded-full [animation-delay:-0.1s]"></div>
+        <div className="absolute inset-0 animate-pulse-colors rounded-full"></div>
       </div>
     </div>
   );
