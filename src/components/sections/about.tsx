@@ -14,9 +14,7 @@ export function AboutSection() {
     <section id="about" className="relative w-full pt-0 pb-16 sm:pb-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10 max-w-7xl">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground text-center mb-4">
-            O mnie
-          </h2>
+          
           <div className="text-center mb-12">
              <a href="#about-content" className="inline-block animate-bounce">
                 <ArrowDown className="h-8 w-8 text-primary" />
