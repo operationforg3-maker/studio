@@ -38,10 +38,7 @@ export function ServicesSection() {
   return (
     <section id="services" className="relative w-full pt-0 pb-16 sm:pb-24 overflow-hidden">
       <div className="container mx-auto px-4 relative z-10 max-w-7xl">
-        <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline text-foreground text-center mb-4">
-            Oferta
-        </h2>
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 mt-16">
             <a href="#services-content" className="inline-block animate-bounce">
               <ArrowDown className="h-8 w-8 text-primary" />
               <span className="sr-only">Przewiń w dół</span>
