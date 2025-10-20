@@ -83,19 +83,6 @@
   html {
     scroll-behavior: smooth;
   }
-  body.light {
-    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  }
-  body.dark {
-    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-  }
-  p, .list-disc li {
-    transition: text-shadow 0.3s ease-in-out;
-  }
-  p:hover, .list-disc li:hover {
-    text-shadow: 0 0 8px hsla(var(--primary) / 0.8);
-  }
-  
 }
 
 @layer components {
