@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -42,7 +43,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
             </h1>
             <div className="mt-4 space-y-2">
               <p className="text-xl font-semibold text-primary sm:text-2xl">
-                psycholog, psychoterapeutka, <br />specjalistka psychoterapii uzależnień
+                psycholog, <br /> psychoterapeutka, <br />specjalistka psychoterapii uzależnień
               </p>
               <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
                   Prowadzę prywatną praktykę w centrum Poznania oraz online.
