@@ -12,7 +12,7 @@ export function Footer() {
             <Phone className="h-4 w-4" />
             <span className="sr-only">Telefon</span>
           </a>
-          <a href="mailto:alekssandra.gierczyk@gmail.com" className="hover:text-primary transition-colors">
+          <a href="mailto:psycholog@aleksandra-gierczyk.pl" className="hover:text-primary transition-colors">
             <Mail className="h-4 w-4" />
             <span className="sr-only">Email</span>
           </a>

@@ -95,8 +95,8 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                 </div>
                 <div className="flex items-center gap-4">
                     <Mail className="h-6 w-6 text-primary flex-shrink-0" />
-                    <a href="mailto:alekssandra.gierczyk@gmail.com" className="text-foreground hover:text-primary transition-colors">
-                        alekssandra.gierczyk@gmail.com
+                    <a href="mailto:psycholog@aleksandra-gierczyk.pl" className="text-foreground hover:text-primary transition-colors">
+                        psycholog@aleksandra-gierczyk.pl
                     </a>
                 </div>
                 <div className="flex items-center gap-4">
