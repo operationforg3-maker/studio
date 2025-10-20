@@ -99,18 +99,22 @@ export function AnimatedShapes() {
             
             const sizeVariation = Math.sin(t * 0.2 + phaseY) * (baseSize * 0.25);
             const size = baseSize + sizeVariation;
+
+            const x = 50 + Math.cos(t * speedX + phaseX) * 50;
+            const y = 50 + Math.sin(t * speedY + phaseY) * 50;
+            const rotation = t * rotationSpeed;
             
             const newStyle: React.CSSProperties = {
                 position: 'absolute',
+                top: 0,
+                left: 0,
                 width: `${size}vmax`,
                 height: `${size}vmax`,
-                top: `${50 + Math.sin(t * speedY + phaseY) * 50}%`,
-                left: `${50 + Math.cos(t * speedX + phaseX) * 50}%`,
-                transform: `translate(-50%, -50%) rotate(${t * rotationSpeed}deg)`,
+                transform: `translate(${x}vw, ${y}vh) translate(-50%, -50%) rotate(${rotation}deg)`,
                 clipPath: clipPath,
                 backgroundColor: color,
                 borderRadius: '3rem', 
-                willChange: 'transform, top, left, width, height',
+                willChange: 'transform, width, height',
                 opacity: 1, // Always visible
             };
           
