@@ -77,7 +77,7 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
 
   return (
     <section id="contact" className="relative w-full py-16 sm:py-24 overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-xl">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline">
