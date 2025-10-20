@@ -2,19 +2,19 @@ export const placeholderImages = [
     {
       "id": "aleksandra-portrait",
       "description": "Professional portrait of Aleksandra Gierczyk",
-      "imageUrl": "/a_gierczyk_kolor_hero.jpg",
+      "imageUrl": "/A_Gierczyk_psycholog_1.jpeg",
       "imageHint": "professional portrait"
     },
     {
       "id": "gabinet-photo",
       "description": "Photo of the therapy office",
-      "imageUrl": "/a_gierczyk_gabinet.jpeg",
+      "imageUrl": "/A_Gierczyk_psycholog_2.jpeg",
       "imageHint": "therapy office"
     },
     {
       "id": "wyksztalcenie-photo",
       "description": "Zdjęcie do sekcji wykształcenie",
-      "imageUrl": "/a_gierczyk_kolor_wyksztalcenie.jpeg",
+      "imageUrl": "/A_Gierczyk_psycholog_3.jpeg",
       "imageHint": "zdjęcie do sekcji wykształcenie"
     }
   ];
