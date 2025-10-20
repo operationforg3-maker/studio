@@ -8,6 +8,7 @@ import { Header } from '@/components/layout/header';
 import { Footer } from '@/components/layout/footer';
 import { OffCanvasMenu } from '@/components/layout/off-canvas-menu';
 import { AnimatedShapes } from '@/components/layout/animated-shapes';
+import { Loader } from '@/components/layout/loader';
 import { Button } from '@/components/ui/button';
 import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -22,6 +23,15 @@ export default function ClientLayout({
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState('light');
   const [fontSize, setFontSize] = useState(16); // Default font size in pixels
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 1000); // Adjust time as needed
+
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     initializeFirebase();
@@ -83,6 +93,7 @@ export default function ClientLayout({
 
   return (
       <div className="font-body antialiased bg-background text-foreground">
+        <Loader isLoading={isLoading} />
         <AnimatedShapes />
 
         <div className="fixed top-0 right-0 z-50 p-4">
