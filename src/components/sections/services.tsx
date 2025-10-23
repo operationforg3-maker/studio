@@ -46,7 +46,7 @@ export function ServicesSection() {
         </div>
         
         <div id="services-content" className="mt-12">
-            <h3 className="text-3xl font-bold text-center text-foreground mb-8">Komu pomagam</h3 >
+            <h3 className="text-3xl font-bold text-center text-foreground mb-8">Komu pomagam</h3>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
               {targetGroups.map((group) => (
                 <Card key={group.title} className="bg-card/80 backdrop-blur-sm border-border/50 text-card-foreground shadow-lg transition-transform hover:scale-105 hover:-translate-y-2 flex flex-col items-center justify-center p-6 rounded-lg">

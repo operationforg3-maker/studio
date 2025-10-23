@@ -94,7 +94,7 @@ export default function ClientLayout({
   return (
       <div className="font-body antialiased bg-background text-foreground">
         <Loader isLoading={isLoading} />
-        <AnimatedShapes />
+        <AnimatedShapes isPaused={isMenuOpen} />
 
         <div className="fixed top-0 right-0 z-50 p-4">
             <Button

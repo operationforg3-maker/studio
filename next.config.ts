@@ -51,7 +51,8 @@ async function buildNextConfig(): Promise<NextConfig> {
         }
       }
   } else {
-    // For development, load from .env (Next.js does this automatically)
+    // For development, Next.js automatically loads from .env.
+    // We just need to ensure the variable is passed through if it exists.
     if(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) {
         env['NEXT_PUBLIC_GOOGLE_MAPS_API_KEY'] = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
     }

@@ -15,6 +15,6 @@ export const placeholderImages = [
       "id": "wyksztalcenie-photo",
       "description": "Zdjęcie do sekcji wykształcenie",
       "imageUrl": "/A_Gierczyk_psycholog_3.jpeg",
-      "imageHint": "zdjęcie do sekcji wykształcenie"
+      "imageHint": "education section"
     }
   ];
