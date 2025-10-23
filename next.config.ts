@@ -36,29 +36,24 @@ async function accessSecret(secretName: string): Promise<string> {
 async function buildNextConfig(): Promise<NextConfig> {
   const env: { [key: string]: string } = {};
 
-  // For production, fetch secrets from Secret Manager
-  if (process.env.NODE_ENV === 'production') {
-      const fetchedSecrets = await Promise.all(
-        secretsToFetch.map(async (secretName) => {
-          const secretValue = await accessSecret(secretName);
-          return { key: secretName, value: secretValue };
-        })
-      );
+  // Fetch all secrets in parallel
+  const fetchedSecrets = await Promise.all(
+    secretsToFetch.map(async (secretName) => {
+      const secretValue = await accessSecret(secretName);
+      return { key: secretName, value: secretValue };
+    })
+  );
 
-      for (const secret of fetchedSecrets) {
-        if (secret.value) {
-          env[secret.key] = secret.value;
-        }
-      }
-  } else {
-    // For development, Next.js automatically loads from .env.
-    // We just need to ensure the variable is passed through if it exists.
-    if(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY) {
-        env['NEXT_PUBLIC_GOOGLE_MAPS_API_KEY'] = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  // Populate the env object
+  for (const secret of fetchedSecrets) {
+    if (secret.value) {
+      env[secret.key] = secret.value;
     }
   }
 
+
   const nextConfig: NextConfig = {
+    /* original config options */
     typescript: {
       ignoreBuildErrors: true,
     },
