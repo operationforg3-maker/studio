@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
       id="home"
       className="relative flex items-center justify-center min-h-[calc(100dvh-3.5rem)] w-full py-20 text-foreground overflow-hidden"
     >
-      <div className="relative container mx-auto px-4 z-10">
+      <div className="relative container mx-auto px-4 z-10 max-w-7xl">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="relative flex justify-center md:justify-end order-1 md:order-1">
              <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 group">
@@ -27,7 +28,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
                       src={heroImage.imageUrl}
                       alt={heroImage.description}
                       fill
-                      className="object-cover object-top rounded-full"
+                      className="object-cover rounded-full object-[50%_25%]"
                       sizes="(max-width: 768px) 60vw, 33vw"
                       data-ai-hint={heroImage.imageHint}
                       priority
@@ -42,7 +43,7 @@ export function HeroSection({ onContactOpen }: HeroSectionProps) {
             </h1>
             <div className="mt-4 space-y-2">
               <p className="text-xl font-semibold text-primary sm:text-2xl">
-                psycholog, psychoterapeutka, <br />specjalistka psychoterapii uzależnień
+                psycholog, <br /> psychoterapeutka, <br />specjalistka psychoterapii uzależnień
               </p>
               <p className="mt-4 text-lg leading-8 text-muted-foreground max-w-lg mx-auto md:mx-0">
                   Prowadzę prywatną praktykę w centrum Poznania oraz online.

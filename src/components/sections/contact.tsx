@@ -36,6 +36,8 @@ import { Calendar } from '@/components/ui/calendar';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { MapComponent } from './map';
+import { sendMessage } from '@/ai/flows/send-message-flow';
+import { useState } from 'react';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Imię i nazwisko musi mieć co najmniej 2 znaki.' }),
@@ -54,6 +56,7 @@ interface ContactSectionProps {
 
 export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -65,19 +68,36 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: 'Wiadomość Wysłana!',
-      description: 'Dziękuję za kontakt. Odpowiem najszybciej jak to możliwe.',
-    });
-    form.reset();
-    onOpenChange(false);
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    try {
+      const response = await sendMessage({
+        ...values,
+        preferredDate: format(values.preferredDate, 'PPP'),
+      });
+      console.log('Flow response:', response);
+
+      toast({
+        title: 'Wiadomość Wysłana!',
+        description: 'Dziękuję za kontakt. Odpowiem najszybciej jak to możliwe.',
+      });
+      form.reset();
+      onOpenChange(false);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Błąd!',
+        description: 'Nie udało się wysłać wiadomości. Proszę spróbować ponownie.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
     <section id="contact" className="relative w-full py-16 sm:py-24 overflow-hidden">
-      <div className="container mx-auto px-4 relative z-10">
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="max-w-xl">
             <h2 className="text-4xl font-bold tracking-tight sm:text-5xl font-headline">
@@ -95,8 +115,8 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                 </div>
                 <div className="flex items-center gap-4">
                     <Mail className="h-6 w-6 text-primary flex-shrink-0" />
-                    <a href="mailto:alekssandra.gierczyk@gmail.com" className="text-foreground hover:text-primary transition-colors">
-                        alekssandra.gierczyk@gmail.com
+                    <a href="mailto:psycholog@aleksandra-gierczyk.pl" className="text-foreground hover:text-primary transition-colors">
+                        psycholog@aleksandra-gierczyk.pl
                     </a>
                 </div>
                 <div className="flex items-center gap-4">
@@ -266,9 +286,9 @@ export function ContactSection({ isOpen, onOpenChange }: ContactSectionProps) {
                       )}
                     />
                     <div className="flex flex-col gap-2 pt-2">
-                       <Button type="submit" size="lg" className="w-full" disabled={form.formState.isSubmitting}>
+                       <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
                         <Send className="mr-2 h-4 w-4" />
-                        Wyślij wiadomość
+                        {isSubmitting ? 'Wysyłanie...' : 'Wyślij wiadomość'}
                       </Button>
                       <Button asChild size="lg" variant="outline" className="w-full">
                         <a href="tel:+48502993944">

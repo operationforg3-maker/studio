@@ -83,12 +83,6 @@
   html {
     scroll-behavior: smooth;
   }
-  body.light {
-    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
-  }
-  body.dark {
-    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
-  }
 }
 
 @layer components {

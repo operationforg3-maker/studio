@@ -94,11 +94,34 @@ export default {
             transform: 'rotate(-0.5deg)',
           },
         },
+        'pulse-colors': {
+          '0%, 100%': {
+            transform: 'scale(0.8)',
+            backgroundColor: 'hsl(var(--primary) / 0.7)',
+            opacity: '0.7',
+          },
+          '25%': {
+            transform: 'scale(1)',
+            backgroundColor: 'hsl(var(--chart-2) / 0.7)',
+            opacity: '1',
+          },
+          '50%': {
+            transform: 'scale(0.8)',
+            backgroundColor: 'hsl(var(--chart-4) / 0.7)',
+            opacity: '0.7',
+          },
+          '75%': {
+            transform: 'scale(1)',
+            backgroundColor: 'hsl(var(--secondary) / 0.7)',
+            opacity: '1',
+          },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'tilt': 'tilt 10s linear infinite',
+        'pulse-colors': 'pulse-colors 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
     },
   },

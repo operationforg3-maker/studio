@@ -55,13 +55,15 @@ const createRandomShape = (id: number, isMobile: boolean, color: string): Shape 
   };
 };
 
+interface AnimatedShapesProps {
+  isPaused: boolean;
+}
 
-export function AnimatedShapes() {
+export function AnimatedShapes({ isPaused }: AnimatedShapesProps) {
   const [shapes, setShapes] = useState<Shape[]>([]);
   const [isMobile, setIsMobile] = useState(false);
 
   const randomizeShapes = useCallback(() => {
-    // Determine the number of shapes based on screen size
     const shapeCount = isMobile ? 3 : 4;
     const shuffledColors = [...colors].sort(() => 0.5 - Math.random());
     const newShapes = Array.from({ length: shapeCount }, (_, i) => createRandomShape(i + 1, isMobile, shuffledColors[i]));
@@ -92,35 +94,40 @@ export function AnimatedShapes() {
     let animationFrameId: number;
 
     const animate = (time: number) => {
-      setShapes(prevShapes => 
-        prevShapes.map((shape) => {
-            const t = time * 0.0001;
-            const { baseSize, speedX, speedY, phaseX, phaseY, clipPath, color, rotationSpeed } = shape.animationParams;
-            
-            const sizeVariation = Math.sin(t * 0.2 + phaseY) * (baseSize * 0.25);
-            const size = baseSize + sizeVariation;
-            
-            const newStyle: React.CSSProperties = {
-                position: 'absolute',
-                width: `${size}vmax`,
-                height: `${size}vmax`,
-                top: `${50 + Math.sin(t * speedY + phaseY) * 50}%`,
-                left: `${50 + Math.cos(t * speedX + phaseX) * 50}%`,
-                transform: `translate(-50%, -50%) rotate(${t * rotationSpeed}deg)`,
-                clipPath: clipPath,
-                backgroundColor: color,
-                borderRadius: '3rem', 
-                willChange: 'transform, top, left, width, height',
-                opacity: 1, // Always visible
-            };
-          
-            return {
-                ...shape,
-                style: newStyle
-            };
-        })
-      );
+      if (!isPaused) {
+        setShapes(prevShapes => 
+          prevShapes.map((shape) => {
+              const t = time * 0.0001;
+              const { baseSize, speedX, speedY, phaseX, phaseY, clipPath, color, rotationSpeed } = shape.animationParams;
+              
+              const sizeVariation = Math.sin(t * 0.2 + phaseY) * (baseSize * 0.25);
+              const size = baseSize + sizeVariation;
 
+              const x = 50 + Math.cos(t * speedX + phaseX) * 50;
+              const y = 50 + Math.sin(t * speedY + phaseY) * 50;
+              const rotation = t * rotationSpeed;
+              
+              const newStyle: React.CSSProperties = {
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: `${size}vmax`,
+                  height: `${size}vmax`,
+                  transform: `translate(${x}vw, ${y}vh) translate(-50%, -50%) rotate(${rotation}deg)`,
+                  clipPath: clipPath,
+                  backgroundColor: color,
+                  borderRadius: '3rem', 
+                  willChange: 'transform, width, height',
+                  opacity: 1,
+              };
+            
+              return {
+                  ...shape,
+                  style: newStyle
+              };
+          })
+        );
+      }
       animationFrameId = requestAnimationFrame(animate);
     };
     
@@ -129,10 +136,10 @@ export function AnimatedShapes() {
     return () => {
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [isPaused]);
 
   return (
-    <div className="fixed inset-0 w-full h-full -z-10 overflow-hidden bg-background" onClick={randomizeShapes}>
+    <div className="fixed inset-0 w-full h-full z-0 overflow-hidden bg-background" onClick={randomizeShapes}>
       {shapes.map(shape => (
         <div key={shape.id} style={shape.style} />
       ))}
